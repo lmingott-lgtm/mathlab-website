@@ -1,13 +1,19 @@
+<!--
+Line chart. One <li> per point, in order.
+--max: top of the scale, a little above the highest value.
+--v: value of the point. --next: value of the following point (not on the last one).
+Write each value twice: in --v and in <b>.
+-->
 <div class="m-linechart">
-<p class="m-linechart__head">
-<b class="m-linechart__big">50</b>
-<span>items at the end of 2025</span>
-<span class="m-linechart__growth">+150% since 2022</span>
-</p>
-<ol class="m-linechart__plot" style="--max:60">
-<li style="--v:20;--next:30"><span>2022</span> <b>20</b></li>
-<li style="--v:30;--next:45"><span>2023</span> <b>30</b></li>
-<li style="--v:45;--next:50"><span>2024</span> <b>45</b></li>
-<li style="--v:50"><span>2025</span> <b>50</b></li>
-</ol>
+  <p class="m-linechart__head">
+    <b class="m-linechart__big">50</b>
+    <span>items at the end of 2025</span>
+    <span class="m-linechart__growth">+150% since 2022</span>
+  </p>
+  <ol class="m-linechart__plot" style="--max:60">
+    <li style="--v:20;--next:30"><span>2022</span> <b>20</b></li>
+    <li style="--v:30;--next:45"><span>2023</span> <b>30</b></li>
+    <li style="--v:45;--next:50"><span>2024</span> <b>45</b></li>
+    <li style="--v:50"><span>2025</span> <b>50</b></li>
+  </ol>
 </div>
