@@ -1,0 +1,4476 @@
+/* SISSA mathLab: CSS of the
+   site, without child theme.
+   Classes start with "m-".
+   Change colors, sizes and
+   spacing in section 02. */
+
+/* ========================= */
+/* 02. DESIGN TOKENS */
+
+:root {
+  /* Font families */
+  --font-base:
+    Arial, Helvetica,
+      sans-serif;
+  --font-naiv:
+    "Naiv",
+    var(--font-base);
+  /* Font sizes (1rem = 16px)
+     */
+  --fs-xs: 0.8rem;
+  /* buttons, labels, small
+     text */
+  --fs-s: 0.9rem;
+  /* body text */
+  --fs-base: 1rem;
+  /* lead, h4 */
+  --fs-l: 1.2rem;
+  /* intro */
+  --fs-xl: 1.4rem;
+  /* page title */
+  --fs-h1:
+    clamp(2.75rem, 6vw, 4.5rem
+      );
+  /* 28 → 40px */
+  --fs-h2:
+    clamp(1.75rem, 1.25rem +
+      1.5vw, 2.5rem);
+  /* 20 → 24px */
+  --fs-h3:
+    clamp(1.25rem, 1.1rem +
+      0.5vw, 1.5rem);
+  --fs-h4: var(--fs-l);
+  /* home cover title */
+  --fs-hero:
+    clamp(2.4rem, 1.6rem + 3vw,
+      3.75rem);
+  /* home cover subtitle */
+  --fs-hero-sub:
+    clamp(1.6rem, 1.1rem + 2vw,
+      2.5rem);
+  /* big numbers */
+  --fs-stat: 3rem;
+  /* Font weights */
+  --fw-normal: 400;
+  --fw-semibold: 600;
+  /* Line heights */
+  /* headings, short texts */
+  --lh-tight: 1.15;
+  /* lead, intro, labels */
+  --lh-mid: 1.35;
+  /* body text */
+  --lh-body: 1.65;
+  /* Letter spacing */
+  /* headings, large texts */
+  --ls-tight: -0.015em;
+  /* body text */
+  --ls-body: 0.01em;
+  /* uppercase labels */
+  --ls-wide: 0.04em;
+  /* Brand colors (-t = tint
+     10%, -s = soft 30%, -d =
+     dark) */
+  --c-blue: #09569a;
+  --c-blue-t:
+    color-mix(in srgb,
+      var(--c-blue) 10%,
+      transparent);
+  --c-blue-s:
+    color-mix(in srgb,
+      var(--c-blue) 30%,
+      transparent);
+  --c-blue-d: #063c6c;
+  --c-orange: #f59c00;
+  --c-orange-t:
+    color-mix(in srgb,
+      var(--c-orange) 10%,
+      transparent);
+  --c-orange-s:
+    color-mix(in srgb,
+      var(--c-orange) 30%,
+      transparent);
+  --c-navy: #04223e;
+  /* Neutrals */
+  --c-white: #fff;
+  --c-white-10:
+    color-mix(in srgb,
+      var(--c-white) 10%,
+      transparent);
+  --c-white-30:
+    color-mix(in srgb,
+      var(--c-white) 30%,
+      transparent);
+  --c-white-60:
+    color-mix(in srgb,
+      var(--c-white) 60%,
+      transparent);
+  --c-white-80:
+    color-mix(in srgb,
+      var(--c-white) 80%,
+      transparent);
+  /* content background, text
+     on dark backgrounds */
+  --c-light: #f3f7fa;
+  /* body text */
+  --c-text: #3c5266;
+  /* strong text */
+  --c-strong: var(--c-navy);
+  /* Gradients */
+  --grad-navy:
+    linear-gradient(135deg,
+      var(--c-navy) 0%,
+      var(--c-blue-d) 100%);
+  /* Shadows */
+  /* cards */
+  --shadow-s:
+    0 8px 28px color-mix(in
+      srgb, var(--c-navy) 6%,
+      transparent);
+  /* cards on hover */
+  --shadow-m:
+    0 8px 28px color-mix(in
+      srgb, var(--c-navy) 12%,
+      transparent);
+  /* boxes on the page */
+  --shadow-l:
+    0 4px 30px
+      rgba(0, 0, 0, 0.1);
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-s: 10px;
+  --space-m: 20px;
+  --space-l: 40px;
+  --space-xl: 60px;
+  --space-xxl: 80px;
+  /* Fluid paddings (no phone
+     overrides needed) */
+  /* content box */
+  --pad-page:
+    clamp(var(--space-m), 5vw,
+      var(--space-xl));
+  /* cards, panels */
+  --pad-box:
+    clamp(var(--space-m), 4vw,
+      var(--space-l));
+  /* home bands and cover */
+  --pad-band:
+    clamp(var(--space-l), 6vw,
+      var(--space-xxl));
+  /* Readable line length for
+     intro, lead paragraphs and
+     lists */
+  --measure: 45rem;
+  /* Layout */
+  /* header, content and
+     footer, on every screen */
+  --site-width: 90vw;
+  /* Border thickness */
+  --thick-xs: 1px;
+  --thick-s: 2px;
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-pill: 999px;
+  /* Icons and logos */
+  --icon-size: 1.1em;
+  /* horizontal logos */
+  --logo-h: 60px;
+  --logo-h-phone: 72px;
+  /* vertical logos, book
+     covers */
+  --logo-v: 206px;
+  --logo-v-phone: 246px;
+  /* Motion */
+  --trans-time: 0.3s ease;
+  /* link colors */
+  --trans-slow: 0.6s ease;
+  --ease-out:
+    cubic-bezier(0.22, 1, 0.36,
+      1);
+  --lift: translateY(-2px);
+}
+
+/* ========================= */
+/* 03. COLOR SCHEMES */
+
+/* Default scheme: light
+   content background */
+:root {
+  /* h1–h3 */
+  --tx-heading: var(--c-blue);
+  /* paragraphs, list items */
+  --tx-body: var(--c-text);
+  /* intro, lead, h4, labels */
+  --tx-strong: var(--c-strong);
+  /* eyebrows, counters, intro
+     <strong> */
+  --tx-accent: var(--c-orange);
+  /* labels inside features */
+  --tx-label: var(--c-strong);
+  --tx-link: var(--c-blue);
+  --tx-link-hover:
+    var(--c-orange);
+  /* feature borders */
+  --line: var(--c-blue-s);
+  /* separators, light borders
+     */
+  --line-light:
+    var(--c-blue-t);
+  /* button outline / text /
+     fill */
+  --btn: var(--c-orange);
+  /* button text when filled */
+  --btn-on: var(--c-light);
+  /* default vertical rhythm */
+  --gap: var(--space-m);
+}
+
+/* Inverse scheme: light text,
+   white eyebrows and light
+   outline buttons (dark text
+   when filled) on dark
+   backgrounds: in-depth
+   panels, dark home bands,
+   Cover blocks with a dark
+   overlay */
+.m-indepth,
+.m-band--dark,
+.wp-block-cover:not(.is-light)
+  {
+  --tx-heading: var(--c-light);
+  --tx-body: var(--c-white-80);
+  --tx-strong: var(--c-light);
+  --tx-accent:
+    var(--c-white-80);
+  --tx-label:
+    var(--c-white-80);
+  --tx-link: var(--c-light);
+  --tx-link-hover:
+    var(--c-orange);
+  --line: var(--c-white-30);
+  --line-light:
+    var(--c-white-10);
+  --btn: var(--c-light);
+  --btn-on: var(--c-navy);
+}
+
+/* Tinted home band: separators
+   slightly stronger on the
+   blue tint */
+.m-band--tint {
+  --line-light:
+    var(--c-blue-s);
+}
+
+/* Home cover: full light text
+   over the veiled background
+   */
+.m-cover {
+  --tx-body: var(--c-light);
+  --tx-strong: var(--c-light);
+}
+
+/* Sidebar search sits directly
+   on the navy page background
+   */
+.wp-block-search {
+  --btn: var(--c-light);
+  --btn-on: var(--c-navy);
+}
+
+/* ========================= */
+/* 04. BASE ELEMENTS */
+
+body {
+  background: var(--grad-navy);
+  font-family:
+    var(--font-base);
+  font-size: var(--fs-base);
+  letter-spacing:
+    var(--ls-body);
+  line-height: var(--lh-body);
+}
+
+/* Form controls: GeneratePress
+   gives them the system font,
+   not the body font */
+button,
+input,
+select,
+textarea {
+  font-family:
+    var(--font-base);
+}
+
+/* Headings: one fluid type
+   scale, no phone overrides
+   needed */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--tx-heading);
+  font-weight:
+    var(--fw-semibold);
+  letter-spacing:
+    var(--ls-tight);
+  line-height: var(--lh-tight);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+/* h4 = subtitle (books,
+   software, related labs) */
+h4 {
+  color: var(--tx-strong);
+  font-size: var(--fs-h4);
+}
+
+p {
+  color: var(--tx-body);
+  margin: 0;
+}
+
+a {
+  color: var(--tx-link);
+  font-weight:
+    var(--fw-semibold);
+  text-decoration: none;
+  transition:
+    color var(--trans-slow);
+}
+
+a:hover {
+  color: var(--tx-link-hover);
+}
+
+/* Bulleted lists */
+.entry-content ul {
+  margin-left: 0;
+  padding-left: var(--space-l);
+}
+
+.entry-content li {
+  color: var(--tx-body);
+}
+
+.entry-content ul li::marker {
+  color: inherit;
+  content: "◆  ";
+}
+
+/* ========================= */
+/* 05. SITE SHELL */
+
+/* Width of header, content
+   wrapper and footer. "body"
+   beats the max-width
+   GeneratePress gives to
+   .grid-container */
+body :is(.site, .site-header,
+  .site-footer) {
+  max-width: var(--site-width);
+}
+
+/* Header & footer: floating
+   blue boxes. !important:
+   beats the core or
+   GeneratePress rule */
+.site-header,
+.site-footer {
+  background: var(--c-blue);
+  border:
+    var(--thick-xs) solid
+      var(--c-white-30);
+  border-radius:
+    var(--radius-m);
+  box-shadow: var(--shadow-l);
+  margin:
+    var(--space-l) auto
+      !important;
+}
+
+/* Content box and sidebar
+   widget boxes */
+.entry-content,
+.sidebar .widget {
+  background: var(--c-light);
+  border:
+    var(--thick-xs) solid
+      var(--c-white-30);
+  border-radius:
+    var(--radius-m);
+  box-shadow: var(--shadow-l);
+  padding: var(--pad-page);
+}
+
+/* Sidebar widgets: narrower,
+   so the padding of the cards
+   */
+.sidebar .widget {
+  padding: var(--pad-box);
+}
+
+/* Article wrapper:
+   transparent, the box is
+   drawn by .entry-content */
+.site-main .inside-article {
+  background: transparent;
+  padding: 0;
+}
+
+/* Header inner container */
+.site-header .inside-header {
+  display: flex;
+  justify-content:
+    space-between;
+  margin: 0;
+  max-width: none;
+  padding:
+    var(--space-s)
+      var(--space-m);
+}
+
+/* Footer: copyright bar */
+.site-footer .site-info {
+  background: transparent;
+}
+
+.site-footer .site-info * {
+  color: var(--c-light);
+}
+
+.site-footer .site-info a:hover
+  {
+  color: var(--c-orange);
+}
+
+/* ========================= */
+/* 06. HEADER NAVIGATION */
+
+/* Navigation bars: transparent
+   on the blue header */
+.site-header .main-navigation,
+.site-header .main-navigation
+  ul ul {
+  background: transparent;
+}
+
+/* Phone: open menu panel
+   without GeneratePress' dark
+   tint (same selector as
+   GeneratePress, which
+   contains an ID) */
+.has-inline-mobile-toggle
+  #site-navigation.toggled {
+  background-color:
+    transparent;
+}
+
+/* Menu entries */
+.site-header .main-navigation
+  .main-nav ul li a {
+  background-color:
+    transparent;
+  border-radius:
+    var(--radius-s);
+  color: var(--c-light);
+  font-weight:
+    var(--fw-semibold);
+  transition:
+    background-color
+      var(--trans-time),
+    color var(--trans-time);
+}
+
+/* Menu entries – hover */
+.site-header .main-navigation
+  .main-nav ul li:hover > a {
+  background-color:
+    var(--c-white-10);
+  color: var(--c-orange);
+}
+
+/* Submenu panel: drops down
+   with a scale/fade animation
+   */
+.site-header
+  .menu-item-has-children
+  .sub-menu {
+  background: var(--c-blue);
+  border:
+    var(--thick-xs) solid
+      var(--c-white-30);
+  border-radius:
+    0 0 var(--radius-m)
+      var(--radius-m);
+  border-top: none;
+  margin-top: var(--space-s);
+  opacity: 0;
+  padding: var(--space-s);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition:
+    opacity var(--trans-time),
+    transform
+      var(--trans-time),
+    visibility
+      var(--trans-time);
+  visibility: hidden;
+}
+
+/* Invisible bridge above the
+   submenu: keeps it open while
+   the pointer crosses the gap
+   between menu entry and panel
+   */
+.site-header
+  .menu-item-has-children
+  .sub-menu::before {
+  content: "";
+  height: var(--space-s);
+  left: 0;
+  position: absolute;
+  top:
+    calc(-1 * var(--space-s));
+  width: 100%;
+}
+
+.site-header
+  .menu-item-has-children:hover
+  .sub-menu,
+.site-header
+  .menu-item-has-children:is(
+  :focus-within) .sub-menu {
+  opacity: 1;
+  transform: scaleY(1);
+  visibility: visible;
+}
+
+/* Menu toggle button (phones)
+   */
+.site-header .menu-toggle {
+  background: transparent;
+  border-radius:
+    var(--radius-s);
+}
+
+.site-header .menu-toggle:hover
+  {
+  background:
+    var(--c-white-10);
+}
+
+.site-header .menu-toggle svg {
+  fill: var(--c-light);
+}
+
+/* Social links Menu items
+   (Appearance › Menus, "Custom
+   link") with the CSS classes
+   "m-social
+   m-social--linkedin" (or
+   --instagram, --facebook):
+   the icon replaces the text,
+   which stays for screen
+   readers */
+.site-header .main-navigation
+  .main-nav ul li.m-social > a
+  {
+  align-items: center;
+  display: flex;
+  font-size: 0;
+  padding-inline:
+    var(--space-s);
+}
+
+.m-social > a::before {
+  --size: 1.1rem;
+  background-color:
+    currentColor;
+  content: "";
+  flex: none;
+  height: var(--size);
+  -webkit-mask:
+    var(--icon) center /
+      contain no-repeat;
+  mask:
+    var(--icon) center /
+      contain no-repeat;
+  width: var(--size);
+}
+
+/* Desktop: on hover only the
+   icon turns orange, no box
+   around it */
+.site-header
+  .main-navigation:not(.toggled
+  ) .main-nav ul
+  li.m-social:hover > a {
+  background-color:
+    transparent;
+}
+
+/* Open mobile menu: text
+   beside the icon */
+.site-header
+  .main-navigation.toggled
+  .main-nav ul li.m-social > a
+  {
+  font-size: var(--fs-base);
+  gap: var(--space-s);
+  padding-inline:
+    var(--space-m);
+}
+
+.m-social--linkedin {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 16 16'%3E%3Cpat\
+h d='M0 1.146C0 .513.526 0 1.1\
+75 0h13.65C15.474 0 16 .513 16\
+ 1.146v13.708c0 .633-.526 1.14\
+6-1.175 1.146H1.175C.526 16 0 \
+15.487 0 14.854zm4.943 12.248V\
+6.169H2.542v7.225zm-1.2-8.212c\
+.837 0 1.358-.554 1.358-1.248-\
+.015-.709-.52-1.248-1.342-1.24\
+8S2.4 3.226 2.4 3.934c0 .694.5\
+21 1.248 1.327 1.248zm4.908 8.\
+212V9.359c0-.216.016-.432.08-.\
+586.173-.431.568-.878 1.232-.8\
+78.869 0 1.216.662 1.216 1.634\
+v3.865h2.401V9.25c0-2.22-1.184\
+-3.252-2.764-3.252-1.274 0-1.8\
+45.7-2.165 1.193v.025h-.016l.0\
+16-.025V6.169h-2.4c.03.678 0 7\
+.225 0 7.225z'/%3E%3C/svg%\
+3E");
+}
+
+.m-social--instagram {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 16 16'%3E%3Cpat\
+h d='M8 0C5.829 0 5.556.01 4.7\
+03.048 3.85.088 3.269.222 2.76\
+.42a3.9 3.9 0 0 0-1.417.923A3.\
+9 3.9 0 0 0 .42 2.76C.222 3.26\
+8.087 3.85.048 4.7.01 5.555 0 \
+5.827 0 8.001c0 2.172.01 2.444\
+.048 3.297.04.852.174 1.433.37\
+2 1.942.205.526.478.972.923 1.\
+417.444.445.89.719 1.416.923.5\
+1.198 1.09.333 1.942.372C5.555\
+ 15.99 5.827 16 8 16s2.444-.01\
+ 3.298-.048c.851-.04 1.434-.17\
+4 1.943-.372a3.9 3.9 0 0 0 1.4\
+16-.923c.445-.445.718-.891.923\
+-1.417.197-.509.332-1.090.372-\
+1.942C15.99 10.445 16 10.173 1\
+6 8s-.01-2.445-.048-3.299c-.04\
+-.851-.175-1.433-.372-1.941a3.\
+9 3.9 0 0 0-.923-1.417A3.9 3.9\
+ 0 0 0 13.24.42c-.51-.198-1.09\
+2-.333-1.943-.372C10.443.01 10\
+.172 0 7.998 0zm-.717 1.442h.7\
+18c2.136 0 2.389.007 3.232.046\
+.78.035 1.204.166 1.486.275.37\
+3.145.64.319.92.599s.453.546.5\
+98.92c.11.281.24.705.275 1.485\
+.039.843.047 1.096.047 3.231s-\
+.008 2.389-.047 3.232c-.035.78\
+-.166 1.203-.275 1.485a2.5 2.5\
+ 0 0 1-.599.919c-.28.28-.546.4\
+53-.92.598-.28.11-.704.24-1.48\
+5.276-.843.038-1.096.047-3.232\
+.047s-2.39-.009-3.233-.047c-.7\
+8-.036-1.203-.166-1.485-.276a2\
+.5 2.5 0 0 1-.92-.598 2.5 2.5 \
+0 0 1-.6-.92c-.109-.281-.24-.7\
+05-.275-1.485-.038-.843-.046-1\
+.096-.046-3.233s.008-2.388.046\
+-3.231c.036-.78.166-1.204.276-\
+1.486.145-.373.319-.64.599-.92\
+s.546-.453.92-.598c.282-.11.70\
+5-.24 1.485-.276.738-.034 1.02\
+4-.044 2.515-.045zm4.988 1.328\
+a.96.96 0 1 0 0 1.92.96.96 0 0\
+ 0 0-1.92m-4.27 1.122a4.109 4.\
+109 0 1 0 0 8.217 4.109 4.109 \
+0 0 0 0-8.217m0 1.441a2.667 2.\
+667 0 1 1 0 5.334 2.667 2.667 \
+0 0 1 0-5.334'/%3E%3C/svg%\
+3E");
+}
+
+.m-social--facebook {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 16 16'%3E%3Cpat\
+h d='M16 8.049c0-4.446-3.582-8\
+.05-8-8.05C3.58 0-.002 3.603-.\
+002 8.05c0 4.017 2.926 7.347 6\
+.75 7.951v-5.625h-2.03V8.05H6.\
+75V6.275c0-2.017 1.195-3.131 3\
+.022-3.131.876 0 1.791.157 1.7\
+91.157v1.98h-1.009c-.993 0-1.3\
+03.621-1.303 1.258v1.51h2.218l\
+-.354 2.326H9.25V16c3.824-.604\
+ 6.75-3.934 6.75-7.951'/%3E%3C\
+/svg%3E");
+}
+
+/* ========================= */
+/* 07. PAGE TITLE & SIDEBAR */
+
+/* Page title: centred, light,
+   outside the content box */
+.site-main .entry-header {
+  justify-self: center;
+  width: fit-content;
+}
+
+.site-main .entry-title {
+  color: var(--c-light);
+  font-size: var(--fs-h1);
+  text-align: center;
+}
+
+/* Sidebar top aligned with the
+   content box (below the page
+   title). 769px: the width
+   where GeneratePress moves
+   the sidebar under the
+   content */
+@media (min-width: 769px) {
+  .sidebar {
+    margin-top:
+      calc(var(--space-xxl) +
+        2.125rem);
+  }
+
+}
+
+/* Search widget: no box, sits
+   on the navy background */
+.sidebar .widget_search {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Search label: hidden
+   visually, still read by
+   screen readers */
+.wp-block-search__label {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+/* Search field ("input" keeps
+   specificity above
+   GeneratePress' input[type])
+   */
+.wp-block-search input {
+  background:
+    var(--c-white-30);
+  border:
+    var(--thick-xs) solid
+      var(--c-white-10);
+  border-radius:
+    var(--radius-s);
+  color: var(--c-light);
+}
+
+.wp-block-search input:focus {
+  background: var(--c-light);
+  color: var(--c-navy);
+  outline: 0;
+}
+
+/* Search results Header:
+   "Search results for:" small
+   and orange, the searched
+   words below, large and light
+   */
+.search .page-header {
+  background: transparent;
+  text-align: center;
+}
+
+.search .page-header h1 {
+  color: var(--c-orange);
+  font-size: var(--fs-h3);
+  letter-spacing:
+    var(--ls-wide);
+  text-transform: uppercase;
+}
+
+/* The searched words */
+.search .page-header h1 span {
+  color: var(--c-light);
+  display: block;
+  font-size: var(--fs-h1);
+  letter-spacing:
+    var(--ls-tight);
+  margin-top: var(--space-s);
+  text-transform: none;
+}
+
+/* One result */
+.search .site-main
+  .inside-article {
+  background: var(--c-light);
+  border:
+    var(--thick-xs) solid
+      var(--c-white-30);
+  border-radius:
+    var(--radius-m);
+  box-shadow: var(--shadow-l);
+  padding: var(--pad-box);
+}
+
+/* Its title: left-aligned
+   link, not the centred page
+   title */
+.search .site-main
+  .entry-header {
+  justify-self: stretch;
+  width: auto;
+}
+
+.search .site-main .entry-title
+  {
+  font-size: var(--fs-h2);
+  text-align: left;
+}
+
+.search .site-main .entry-title
+  a {
+  color: var(--tx-link);
+}
+
+.search .site-main .entry-title
+  a:hover {
+  color: var(--tx-link-hover);
+}
+
+.search .site-main .entry-title
+  a::after {
+  margin-left: var(--space-s);
+}
+
+.search .entry-summary {
+  margin-top: var(--space-m);
+}
+
+/* First three lines of the
+   excerpt */
+.search .entry-summary p {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* No "Read more" link: the
+   title is the link, and the
+   whole box is clickable (the
+   title link stretches over
+   it, as in .m-stretch) */
+.search .entry-summary
+  .read-more {
+  display: none;
+}
+
+.search .site-main
+  .inside-article {
+  position: relative;
+}
+
+.search .site-main .entry-title
+  a::before {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.search .site-main
+  .inside-article:hover
+  .entry-title a {
+  color: var(--tx-link-hover);
+}
+
+.search .site-main
+  .inside-article:hover
+  .entry-title a::after {
+  transform: translateX(4px);
+}
+
+/* ========================= */
+/* 08. LAYOUT ENGINE */
+
+/* Content box: top-level
+   sections separated by a
+   large gap */
+.entry-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+}
+
+.entry-content > * {
+  margin-block: 0;
+}
+
+/* A heading opening the
+   content box gets extra space
+   above it */
+.entry-content >
+  .wp-block-group:first-child >
+  h2:first-child,
+.entry-content >
+  .wp-block-group:first-child >
+  [class*="inner-container"] >
+  h2:first-child {
+  margin-top: var(--space-m);
+}
+
+/* Sub-headings (h3) of a
+   section: more room above
+   them, except the first one
+   */
+.entry-content >
+  .wp-block-group >
+  h3:not(:first-of-type),
+.entry-content >
+  .wp-block-group >
+  [class*="inner-container"] >
+  h3:not(:first-of-type) {
+  margin-top:
+    calc(var(--space-l) -
+      var(--gap));
+}
+
+/* On the site, Group blocks
+   have no inner container */
+.wp-block-group >
+  [class*="inner-container"] {
+  display: contents;
+}
+
+/* Stacks: groups (except Row
+   and Grid), columns and cover
+   contents lay out their
+   children vertically,
+   separated by var(--gap).
+   :where() keeps the
+   specificity low, so every
+   component can change
+   direction or alignment with
+   its own class */
+body :where(
+  .wp-block-group:not(
+  .is-layout-flex,
+  .is-layout-grid),
+  .wp-block-column,
+  [class*="inner-container"] )
+  {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* Children: vertical margins
+   removed, the gap does the
+   spacing. (Horizontal margins
+   are kept, so centred blocks
+   can still use auto.) */
+body :where(
+  .wp-block-group:not(
+  .is-layout-flex,
+  .is-layout-grid),
+  .wp-block-column,
+  [class*="inner-container"] )
+  > *,
+body :where(.wp-block-group >
+  [class*="inner-container"]) >
+  * {
+  margin-block: 0;
+}
+
+/* A grid, columns or segmented
+   bar right below a heading: a
+   little more room than the
+   rhythm of the group */
+:is(h2, h3) + :is(
+  .is-layout-grid,
+  .wp-block-columns,
+  .m-segments) {
+  margin-top:
+    calc(var(--space-l) -
+      var(--gap));
+}
+
+/* Columns block: same
+   horizontal gap everywhere */
+.wp-block-columns {
+  gap: var(--space-l);
+}
+
+/* Grid block: default gap (a
+   block-level "Block spacing"
+   still wins, because core
+   prints its CSS after this
+   stylesheet) */
+.is-layout-grid {
+  gap: var(--space-m);
+}
+
+/* Generic grid for PHP
+   templates where the Grid
+   block is not available: <div
+   class="m-grid"
+   style="--cols:3"> */
+.m-grid {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns:
+    repeat(var(--cols, 2),
+      minmax(0, 1fr));
+}
+
+/* Tablet: grids with 3+
+   columns → 2 columns.
+   !important: beats the core
+   or GeneratePress rule */
+@media (max-width: 1024px) {
+  .entry-content
+    .is-layout-grid,
+  .m-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr))
+        !important;
+  }
+
+}
+
+/* Phone: all grids → single
+   column (!important: as
+   above) */
+@media (max-width: 640px) {
+  .entry-content
+    .is-layout-grid,
+  .m-grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+        !important;
+  }
+
+}
+
+/* ========================= */
+/* 09. BUTTONS A */
+
+/* Buttons wrapper */
+.wp-block-buttons {
+  gap: var(--space-s);
+  /* default; per-block
+     justification still wins
+     */
+  justify-content: center;
+}
+
+/* Button */
+body
+  .wp-block-button__link:not(
+  .has-background),
+body .wp-block-search__button {
+  background:
+    linear-gradient(var(--btn),
+      var(--btn)) left / 0%
+      100% no-repeat;
+  border:
+    var(--thick-s) solid
+      var(--btn);
+  border-radius:
+    var(--radius-s);
+  color: var(--btn);
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  letter-spacing:
+    var(--ls-body);
+  line-height: var(--lh-mid);
+  padding:
+    var(--space-xs)
+      var(--space-s);
+  text-transform: uppercase;
+  transition:
+    background-size
+      var(--trans-time),
+    color var(--trans-time),
+    transform
+      var(--trans-time);
+}
+
+/* Button – hover / focus:
+   filled, lifted */
+body
+  .wp-block-button__link:not(
+  .has-background):is(:hover,
+  :focus, :active),
+body
+  .wp-block-search__button:is(
+  :hover, :focus) {
+  /* neutralises GeneratePress'
+     grey hover */
+  background-color:
+    transparent;
+  background-size: 100% 100%;
+  color: var(--btn-on);
+  transform: var(--lift);
+}
+
+/* Software buttons (single
+   software page): fixed width
+   + leading icon */
+.m-button-software {
+  width: 200px;
+}
+
+.m-button-software
+  .wp-block-button__link {
+  align-items: center;
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: center;
+  width: 100%;
+}
+
+/* ========================= */
+/* 10. TEXT COMPONENTS */
+
+/* Page introduction: first
+   paragraph of a page */
+.m-intro {
+  color: var(--tx-strong);
+  font-size: var(--fs-xl);
+  letter-spacing:
+    var(--ls-tight);
+  line-height: var(--lh-mid);
+  max-width: var(--measure);
+}
+
+.m-intro strong {
+  color: var(--tx-accent);
+}
+
+/* Lead paragraph: after a
+   section heading, or as card
+   subtitle (journal,
+   publisher, academic role) */
+.m-lead {
+  color: var(--tx-strong);
+  font-size: var(--fs-l);
+  letter-spacing:
+    var(--ls-tight);
+  line-height: var(--lh-mid);
+  max-width: var(--measure);
+}
+
+/* Centred text blocks keep
+   their measure centred */
+.has-text-align-center {
+  margin-inline: auto;
+}
+
+/* Eyebrow: small uppercase
+   label above a heading */
+.m-eyebrow {
+  color: var(--tx-accent);
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  letter-spacing:
+    var(--ls-wide);
+  text-transform: uppercase;
+}
+
+/* Highlight: emphasised inline
+   text */
+.m-highlight {
+  color: var(--tx-strong);
+  font-weight:
+    var(--fw-semibold);
+  letter-spacing:
+    var(--ls-wide);
+}
+
+/* Badge: publication type */
+.m-badge {
+  border-radius:
+    var(--radius-xs);
+  color: var(--c-light);
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  padding:
+    var(--space-xs)
+      var(--space-s);
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.m-badge--paper {
+  background: var(--c-blue);
+}
+
+.m-badge--proceeding {
+  background: var(--c-orange);
+}
+
+.m-badge--other {
+  background: var(--c-navy);
+}
+
+.m-badge--preprint {
+  background: var(--c-blue-t);
+  color: var(--c-blue);
+}
+
+.m-badge--chapter {
+  background:
+    var(--c-orange-t);
+  color: var(--c-orange);
+}
+
+/* Keyword pill: blue or orange
+   */
+.m-keyword {
+  border:
+    var(--thick-xs) solid;
+  border-radius:
+    var(--radius-pill);
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  padding: 0 var(--space-s);
+  width: fit-content;
+}
+
+.m-keyword--b,
+.m-keyword--method {
+  background: var(--c-blue-t);
+  border-color:
+    var(--c-blue-s);
+  color: var(--c-blue);
+}
+
+.m-keyword--o,
+.m-keyword--field {
+  background:
+    var(--c-orange-t);
+  border-color:
+    var(--c-orange-s);
+  color: var(--c-orange);
+}
+
+/* Tag: small outlined label
+   (e.g. "also PhD", "also
+   MSc") */
+.m-tag {
+  background:
+    var(--c-white-60);
+  border:
+    var(--thick-xs) solid
+      var(--line-light);
+  border-radius:
+    var(--radius-xs);
+  color: var(--tx-body);
+  font-size: var(--fs-s);
+  padding: 0 var(--space-xs);
+  width: fit-content;
+}
+
+/* Text call to action: the
+   link is followed by an arrow
+   that slides on hover */
+.m-more a::after,
+.search .entry-title a::after {
+  content: "→";
+  display: inline-block;
+  margin-left: var(--space-xs);
+  transition:
+    transform
+      var(--trans-time);
+}
+
+.m-more a:hover::after,
+.m-stretch:hover .m-more
+  a::after,
+.search .entry-title
+  a:hover::after {
+  transform: translateX(4px);
+}
+
+/* Research group: dot in the
+   group's color before the
+   text */
+.m-resgroup::before {
+  color:
+    var(--dot, currentColor);
+  content: "●";
+  margin-right:
+    var(--space-xs);
+}
+
+.m-resgroup--rozza {
+  --dot: var(--c-orange);
+}
+
+.m-resgroup--noselli {
+  --dot: var(--c-orange-s);
+}
+
+.m-resgroup--cangiani {
+  --dot: var(--c-navy);
+}
+
+.m-resgroup--desimone {
+  --dot: var(--c-blue);
+}
+
+.m-resgroup--heltai {
+  --dot: var(--c-blue-s);
+}
+
+/* ========================= */
+/* 11. BOXES */
+
+/* Card: light translucent box
+   that lifts on hover */
+.m-card {
+  --gap: var(--space-m);
+  background:
+    var(--c-white-30);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-t);
+  border-radius:
+    var(--radius-m);
+  box-shadow: var(--shadow-s);
+  padding: var(--pad-box);
+  transition:
+    background
+      var(--trans-time),
+    border-color
+      var(--trans-time),
+    box-shadow
+      var(--trans-time),
+    scale var(--trans-time);
+}
+
+.m-card:hover {
+  background:
+    var(--c-white-60);
+  border-color:
+    var(--c-blue-s);
+  box-shadow: var(--shadow-m);
+  scale: 1.02;
+}
+
+/* Card titles look the same
+   whether they are h2 or h3 */
+.m-card h2 {
+  font-size: var(--fs-h3);
+}
+
+/* Cards on the dark home band:
+   faint translucent white
+   instead of the light glass,
+   so that the light text of
+   the inverse scheme stays
+   readable */
+.m-band--dark .m-card {
+  background:
+    var(--c-white-10);
+  border-color:
+    var(--c-white-10);
+}
+
+.m-band--dark .m-card:hover {
+  background:
+    color-mix(in srgb,
+      var(--c-white) 15%,
+      transparent);
+  border-color:
+    var(--c-white-30);
+}
+
+/* Last buttons of a card
+   aligned at the bottom (cards
+   in a grid have the same
+   height) */
+.m-card >
+  .wp-block-buttons:last-child,
+.m-card >
+  [class*="inner-container"] >
+  .wp-block-buttons:last-child
+  {
+  margin-top: auto;
+}
+
+/* Small card: less padding */
+.m-card--small {
+  padding:
+    calc(var(--space-m) +
+      var(--space-s));
+}
+
+/* Inline card: blocks side by
+   side, vertically centered;
+   stacked on phones */
+.m-card--inline {
+  align-items: center;
+  flex-direction: row;
+  padding: var(--space-m);
+}
+
+.m-card--inline >
+  .wp-block-buttons:last-child,
+.m-card--inline >
+  [class*="inner-container"] >
+  .wp-block-buttons:last-child
+  {
+  margin-left: auto;
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .m-card--inline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .m-card--inline >
+.wp-block-buttons:last-child,
+  .m-card--inline >
+    [class*="inner-container"]
+    >
+.wp-block-buttons:last-child {
+    margin-left: 0;
+  }
+
+}
+
+/* In-depth panel: dark box
+   inside the content (inverse
+   scheme, see 03) */
+.m-indepth {
+  background: var(--grad-navy);
+  border:
+    var(--thick-xs) solid
+      var(--c-white-30);
+  border-radius:
+    var(--radius-m);
+  padding: var(--pad-box);
+}
+
+/* Band: full-width section of
+   the home page, with generous
+   padding */
+.m-band {
+  padding: var(--pad-band);
+}
+
+.m-band--tint {
+  background: var(--c-blue-t);
+}
+
+.m-band--dark {
+  background: var(--grad-navy);
+}
+
+/* Utility: centre the content
+   of a group */
+.m-center {
+  align-items: center;
+  text-align: center;
+}
+
+/* Utility: the whole box is
+   clickable */
+.m-stretch {
+  position: relative;
+}
+
+.m-stretch a::before {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.m-stretch:hover a {
+  color: var(--tx-link-hover);
+}
+
+/* Divided group: children
+   separated by a thin line */
+.m-divided > *,
+.m-divided >
+  [class*="inner-container"] >
+  * {
+  border-top:
+    var(--thick-xs) solid
+      var(--line-light);
+  padding-top: var(--space-m);
+}
+
+/* Header row: two blocks side
+   by side (logo + title, badge
+   + button…), stacked on
+   phones (logo first) unless
+   --inline-mobile */
+.m-header {
+  align-items: flex-start;
+  flex-direction: row;
+  gap: var(--space-xl);
+  justify-content:
+    space-between;
+}
+
+/* The text group inside a
+   header row takes the
+   remaining width */
+.m-header > .wp-block-group,
+.m-header >
+  [class*="inner-container"] >
+  .wp-block-group {
+  flex: 1;
+}
+
+/* Compact header row that
+   stays inline on phones
+   (badge/cover + button) */
+.m-header--inline-mobile {
+  gap: var(--space-m);
+}
+
+/* Buttons at the end of a
+   header row always sit on the
+   right, even when the row has
+   no first block (e.g. a book
+   without cover) */
+.m-header >
+  .wp-block-buttons:last-child,
+.m-header >
+  [class*="inner-container"] >
+  .wp-block-buttons:last-child
+  {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .m-header:not(
+    .m-header--inline-mobile) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-l);
+  }
+
+  .m-header:not(
+    .m-header--inline-mobile)
+    .wp-block-image {
+    order: -1;
+  }
+
+}
+
+/* Profile page (single
+   software / project) */
+.m-profile {
+  --gap: var(--space-l);
+}
+
+.m-profile .wp-block-group {
+  --gap: var(--space-m);
+}
+
+/* ========================= */
+/* 12. LISTS */
+
+/* Descending list: heading +
+   items separated by thin
+   rules */
+.m-list {
+  --gap: var(--space-s);
+}
+
+.m-list h3 {
+  border-bottom:
+    var(--thick-xs) solid
+      var(--line-light);
+  color: var(--tx-strong);
+  font-size: var(--fs-xl);
+  padding-bottom:
+    var(--space-m);
+}
+
+.m-list p {
+  font-size: var(--fs-s);
+}
+
+.m-list p:not(:last-child) {
+  border-bottom:
+    var(--thick-xs) solid
+      var(--line-light);
+  padding-bottom:
+    var(--space-s);
+}
+
+/* Inline list (authors,
+   editors…): wraps on every
+   screen size */
+.m-list-inline {
+  column-gap: var(--space-xs);
+  flex-direction: row;
+  flex-wrap: wrap;
+  row-gap: var(--space-s);
+}
+
+/* Inline list without
+   separators */
+.m-list-inline--no-sep {
+  column-gap: var(--space-s);
+}
+
+/* Separator dot after each
+   item except the last one and
+   the label */
+.m-list-inline:not(
+  .m-list-inline--no-sep)
+  p:not(:last-child,
+  .m-list-inline__label)::after
+  {
+  content: "·";
+  margin-left: var(--space-xs);
+}
+
+/* Label ("Authors:",
+   "Editors:") */
+.m-list-inline__label {
+  font-weight:
+    var(--fw-semibold);
+}
+
+/* Link list: numbered rows
+   with an arrow, each row
+   clickable */
+.m-links {
+  --gap: 0;
+  counter-reset: link;
+}
+
+.m-links p {
+  align-items: baseline;
+  border-bottom:
+    var(--thick-xs) solid
+      var(--line);
+  counter-increment: link;
+  display: flex;
+  gap: var(--space-m);
+}
+
+.m-links p:first-child {
+  border-top:
+    var(--thick-xs) solid
+      var(--line);
+}
+
+/* Row number */
+.m-links p::before {
+  color: var(--tx-accent);
+  content:
+    counter(link,
+      decimal-leading-zero);
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+}
+
+/* The link fills the row; the
+   arrow sits at its right end
+   */
+.m-links a {
+  color: var(--tx-heading);
+  display: flex;
+  flex: 1;
+  font-size: var(--fs-l);
+  justify-content:
+    space-between;
+  padding-block:
+    var(--space-m);
+}
+
+.m-links a::after {
+  content: "→";
+  transition:
+    transform
+      var(--trans-time);
+}
+
+.m-links a:hover {
+  color: var(--tx-link-hover);
+}
+
+.m-links a:hover::after {
+  transform: translateX(4px);
+}
+
+/* ========================= */
+/* 13. FEATURES & STATS */
+
+/* Feature: short item with a
+   vertical rule on the left */
+.m-feature {
+  --gap: var(--space-s);
+  border-left:
+    var(--thick-xs) solid
+      var(--line);
+  line-height: var(--lh-mid);
+  padding-left: var(--space-m);
+}
+
+.m-feature .m-eyebrow {
+  color: var(--tx-label);
+}
+
+/* Full-width feature: rule on
+   top, content in a row
+   (stacked on phones) */
+.m-feature-full {
+  align-items: center;
+  border-top:
+    var(--thick-xs) solid
+      var(--line);
+  flex-direction: row;
+  padding-top: var(--space-m);
+}
+
+@media (max-width: 640px) {
+  .m-feature-full {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-l);
+  }
+
+}
+
+/* Numbered features: a Grid
+   block with .m-features whose
+   children are .m-feature
+   (paragraphs or groups) */
+.m-features {
+  counter-reset: feature;
+  row-gap: var(--space-l);
+}
+
+.m-features > .m-feature {
+  counter-increment: feature;
+  padding-top: var(--space-l);
+  position: relative;
+}
+
+/* 01, 02, 03… marker above
+   each feature */
+.m-features >
+  .m-feature::before {
+  color: var(--tx-accent);
+  content:
+    counter(feature,
+      decimal-leading-zero);
+  font-size: var(--fs-l);
+  font-weight:
+    var(--fw-semibold);
+  position: absolute;
+  top: 0;
+}
+
+/* Single-paragraph features
+   read as short bold
+   statements */
+.m-features > p.m-feature {
+  color: var(--tx-strong);
+  font-weight:
+    var(--fw-semibold);
+}
+
+/* Stat: big number + label
+   (home "People") */
+.m-stat {
+  --gap: 0;
+  border-left:
+    var(--thick-s) solid
+      var(--line-light);
+  padding-left: var(--space-m);
+}
+
+.m-stat p {
+  color: var(--tx-strong);
+  font-size: var(--fs-l);
+  letter-spacing:
+    var(--ls-tight);
+}
+
+.m-stat p:first-child {
+  color: var(--tx-heading);
+  font-size: var(--fs-stat);
+  font-weight:
+    var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+/* Stat with a heading (number,
+   h4, description): the
+   description is ordinary
+   text, with a little room
+   around the heading */
+.m-stat p:first-child + h4 {
+  margin-top: var(--space-s);
+}
+
+.m-stat h4 ~ p {
+  color: var(--tx-body);
+  font-size: var(--fs-base);
+  letter-spacing:
+    var(--ls-body);
+  margin-top: var(--space-xs);
+}
+
+/* ========================= */
+/* 14. ICONS & CONTACTS */
+
+/* Shared icon renderer */
+.m-contacts p::before,
+.m-icon::before,
+.m-button-software
+.wp-block-button__link::before
+  {
+  background-color:
+    currentColor;
+  content: "";
+  display: block;
+  flex: none;
+  height: var(--icon-size);
+  width: var(--icon-size);
+  -webkit-mask:
+    var(--icon) center /
+      contain no-repeat;
+  mask:
+    var(--icon) center /
+      contain no-repeat;
+}
+
+/* Contacts: office, email,
+   website */
+.m-contacts__office {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cpa\
+th d='M4 21h16'/%3E%3Cpath d='\
+M6 21V3h10v18'/%3E%3Cpath d='M\
+10 12h.01'/%3E%3Cpath d='M16 8\
+h2v13'/%3E%3C/svg%3E");
+}
+
+.m-contacts__email {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cre\
+ct width='20' height='16' x='2\
+' y='4' rx='2'/%3E%3Cpath d='m\
+22 7-8.97 5.7a1.94 1.94 0 0 1-\
+2.06 0L2 7'/%3E%3C/svg%3E");
+}
+
+.m-contacts__website {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2'%3E%3Ccircle cx='12' cy='\
+12' r='9'/%3E%3Cpath d='M3 12h\
+18M12 3c3 3 4 6 4 9s-1 6-4 9c-\
+3-3-4-6-4-9s1-6 4-9z'/%3E%3C/s\
+vg%3E");
+}
+
+/* Software buttons: source
+   code, documentation,
+   tutorials */
+.m-button-software--source {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cpa\
+th d='m16 18 6-6-6-6'/%3E%3Cpa\
+th d='m8 6-6 6 6 6'/%3E%3Cpath\
+ d='m14.5 4-5 16'/%3E%3C/svg%3\
+E");
+}
+
+.m-button-software--docs {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cpa\
+th d='M14.5 2H6a2 2 0 0 0-2 2v\
+16a2 2 0 0 0 2 2h12a2 2 0 0 0 \
+2-2V7.5L14.5 2z'/%3E%3Cpolylin\
+e points='14 2 14 8 20 8'/%3E%\
+3Cline x1='8' y1='13' x2='16' \
+y2='13'/%3E%3Cline x1='8' y1='\
+17' x2='16' y2='17'/%3E%3C/svg\
+%3E");
+}
+
+.m-button-software--tutorial {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cpa\
+th d='M2 3h6a4 4 0 0 1 4 4v14a\
+3 3 0 0 0-3-3H2z'/%3E%3Cpath d\
+='M22 3h-6a4 4 0 0 0-4 4v14a3 \
+3 0 0 1 3-3h7z'/%3E%3C/svg%\
+3E");
+}
+
+/* Home "Applications" icons */
+.m-icon--factory {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cpa\
+th d='M2 20a2 2 0 0 0 2 2h16a2\
+ 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2\
+ 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z'\
+/%3E%3Cpath d='M17 18h1'/%3E%3\
+Cpath d='M12 18h1'/%3E%3Cpath \
+d='M7 18h1'/%3E%3C/svg%3E");
+}
+
+.m-icon--school {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cpa\
+th d='M22 10 12 5 2 10l10 5 10\
+-5Z'/%3E%3Cpath d='M22 10v6'/%\
+3E%3Cpath d='M6 12v5c3 3 9 3 1\
+2 0v-5'/%3E%3C/svg%3E");
+}
+
+.m-icon--network {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cre\
+ct x='16' y='16' width='6' hei\
+ght='6' rx='1'/%3E%3Crect x='2\
+' y='16' width='6' height='6' \
+rx='1'/%3E%3Crect x='9' y='2' \
+width='6' height='6' rx='1'/%3\
+E%3Cpath d='M5 16v-3a1 1 0 0 1\
+ 1-1h12a1 1 0 0 1 1 1v3'/%3E%3\
+Cpath d='M12 12V8'/%3E%3C/svg%\
+3E");
+}
+
+/* Resources list icons (blog,
+   slides, videos) */
+.m-icon--blog {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cpa\
+th d='M12 20h9'/%3E%3Cpath d='\
+M16.5 3.5a2.12 2.12 0 0 1 3 3L\
+7 19l-4 1 1-4Z'/%3E%3C/svg%\
+3E");
+}
+
+.m-icon--slides {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cre\
+ct x='3' y='3' width='18' heig\
+ht='12' rx='1'/%3E%3Cpath d='M\
+7 11l3-3 2 2 4-4'/%3E%3Cpath d\
+='M12 15v3'/%3E%3Cpath d='m8 2\
+1 4-3 4 3'/%3E%3C/svg%3E");
+}
+
+.m-icon--videos {
+  --icon:
+    url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 24 24' fill='no\
+ne' stroke='black' stroke-widt\
+h='2' stroke-linecap='round' s\
+troke-linejoin='round'%3E%3Cre\
+ct x='2' y='4' width='20' heig\
+ht='16' rx='3'/%3E%3Cpath d='m\
+10 9 5 3-5 3Z'/%3E%3C/svg%\
+3E");
+}
+
+/* Heading with an icon above
+   it */
+.m-icon {
+  --icon-size: 2rem;
+}
+
+.m-icon::before {
+  margin-bottom:
+    var(--space-s);
+}
+
+/* Icon on a list item: on the
+   left of the text, between
+   the rules (instead of above
+   it, as on headings) */
+.m-list .m-icon {
+  --icon-size: 1.25em;
+  align-items: center;
+  display: flex;
+  gap: var(--space-s);
+}
+
+.m-list .m-icon::before {
+  margin-bottom: 0;
+}
+
+/* Contacts: icon + text
+   aligned on one line */
+.m-contacts {
+  --gap: var(--space-s);
+}
+
+.m-contacts p {
+  align-items: center;
+  color: var(--tx-strong);
+  display: flex;
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  gap: var(--space-s);
+}
+
+.m-contacts a {
+  color: inherit;
+}
+
+.m-contacts a:hover {
+  color: var(--tx-link-hover);
+}
+
+/* ========================= */
+/* 15. MEDIA */
+
+/* Photos and pictures: rounded
+   corners (logos and
+   illustrations excluded) */
+.entry-content
+  .wp-block-image:not(
+  .m-logo-h, .m-logo-v,
+  .m-illustration) img {
+  border-radius:
+    var(--radius-s);
+}
+
+/* Illustration: diagram inside
+   a light frame */
+.m-illustration {
+  background:
+    var(--c-white-30);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-t);
+  border-radius:
+    var(--radius-s);
+  padding: var(--space-m);
+}
+
+/* Small image beside the text
+   (home "Books" / "Software"
+   cards) */
+.m-img-v {
+  flex: none;
+  width: 120px;
+}
+
+/* Logos: fixed height, natural
+   width */
+.m-logo-h,
+.m-logo-v {
+  line-height: 0;
+}
+
+.m-logo-h img,
+.m-logo-v img {
+  display: block;
+  max-width: none;
+  object-fit: contain;
+  /* overrides the width
+     attribute set by WordPress
+     */
+  width: auto !important;
+}
+
+.m-logo-h img {
+  height: var(--logo-h);
+}
+
+.m-logo-v img {
+  height: var(--logo-v);
+}
+
+/* Phone: logos slightly larger
+   on their own line, normal
+   inside cards */
+@media (max-width: 640px) {
+  .m-logo-h img {
+    height:
+      var(--logo-h-phone);
+  }
+
+  .m-logo-v img {
+    height:
+      var(--logo-v-phone);
+  }
+
+  .m-card .m-logo-h img {
+    height: var(--logo-h);
+  }
+
+  .m-card .m-logo-v img {
+    height: var(--logo-v);
+  }
+
+}
+
+/* Embeds (YouTube, Google
+   Maps, PDF viewer) */
+.entry-content iframe {
+  border: 0;
+  border-radius:
+    var(--radius-s);
+  display: block;
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Code block (e.g. "How to
+   cite" on the software pages)
+   */
+.wp-block-code {
+  background:
+    var(--c-white-60);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-t);
+  border-radius:
+    var(--radius-s);
+  padding: var(--space-m);
+}
+
+.wp-block-code code {
+  color: var(--c-navy);
+  font-family: monospace;
+  font-size: var(--fs-s);
+}
+
+/* ========================= */
+/* 16. DETAILS (ACCORDIONS) */
+
+.wp-block-details > * {
+  margin-bottom: 0;
+}
+
+.wp-block-details > * + * {
+  margin-top: var(--gap);
+}
+
+/* Eyebrow inside details
+   sticks to the paragraph that
+   follows */
+.wp-block-details > .m-eyebrow
+  + * {
+  margin-top: var(--space-xs);
+}
+
+/* Large/medium accordions:
+   extra breathing room when
+   open */
+.wp-block-details:is(
+  .m-details--l, .m-details--m
+  )[open] {
+  padding-bottom:
+    var(--space-m);
+}
+
+/* Summary: clickable bar */
+.wp-block-details summary {
+  background:
+    var(--c-white-30);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-t);
+  border-radius:
+    var(--radius-s);
+  cursor: pointer;
+  padding:
+    var(--space-s)
+      var(--space-m);
+  transition:
+    background
+      var(--trans-time),
+    border-color
+      var(--trans-time),
+    transform
+      var(--trans-time);
+}
+
+.wp-block-details summary:hover
+  {
+  background:
+    var(--c-white-60);
+  border-color:
+    var(--c-blue-s);
+  transform: var(--lift);
+}
+
+/* Summary sizes */
+:is(.m-details--l,
+  .m-details--m) summary {
+  color: var(--tx-heading);
+  font-weight:
+    var(--fw-semibold);
+  letter-spacing:
+    var(--ls-tight);
+  line-height: var(--lh-tight);
+}
+
+.m-details--l summary {
+  font-size: var(--fs-xl);
+}
+
+.m-details--m summary {
+  font-size: var(--fs-l);
+}
+
+.m-details--s summary {
+  color: var(--tx-strong);
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  letter-spacing:
+    var(--ls-wide);
+  text-transform: uppercase;
+}
+
+/* Grid inside an accordion
+   (image + text) */
+.wp-block-details
+  .is-layout-grid {
+  gap: var(--space-l);
+}
+
+/* Opening animation */
+.wp-block-details[open] >
+  :not(summary) {
+  animation:
+    m-details-open
+      var(--trans-time);
+}
+
+@keyframes m-details-open {
+  from {
+    opacity: 0;
+    transform:
+      translateY(-0.4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+/* ========================= */
+/* 17. PLUGIN OUTPUT */
+
+/* Latest publications (home):
+   responsive card grid */
+.m-latest__cards {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns:
+    repeat(auto-fit, minmax(
+      min(16rem, 100%), 1fr));
+}
+
+/* Home: publication cards
+   without abstract (lighter,
+   even heights) */
+.m-latest .wp-block-details {
+  display: none;
+}
+
+/* Sidebar widgets (latest news
+   / publications) */
+.m-side h2 {
+  font-size: var(--fs-xl);
+  font-weight:
+    var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.m-side__item {
+  --gap: var(--space-xs);
+}
+
+.m-side__meta {
+  font-size: var(--fs-s);
+}
+
+.m-side__authors {
+  color: var(--tx-strong);
+  font-weight:
+    var(--fw-semibold);
+}
+
+/* Single software page:
+   developers (name/role grid)
+   */
+.m-people {
+  align-items: baseline;
+  display: grid;
+  gap:
+    var(--space-xs)
+      var(--space-m);
+  grid-template-columns:
+    200px 1fr;
+}
+
+.m-people__name {
+  color: var(--tx-strong);
+  font-weight:
+    var(--fw-semibold);
+}
+
+.m-people__role {
+  font-size: var(--fs-s);
+  text-transform: uppercase;
+}
+
+/* Phone: name, then role
+   underneath */
+@media (max-width: 640px) {
+  .m-people {
+    gap: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .m-people__role {
+    margin-bottom:
+      var(--space-m);
+  }
+
+  .m-people__role:empty {
+    display: none;
+  }
+
+}
+
+/* ========================= */
+/* 18. HOME PAGE */
+
+/* Content box */
+.home .site-main {
+  margin: 0;
+}
+
+/* No page title: the cover
+   shows it */
+.home .site-main .entry-header
+  {
+  display: none;
+}
+
+.home .entry-content {
+  gap: 0;
+  /* clips cover and coloured
+     bands at the rounded
+     corners */
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Cover Cover block with class
+   "m-cover": H1 (site name),
+   paragraph (subtitle),
+   paragraph .m-intro
+   (introduction) */
+/* Double class: beats the core
+   Cover styles (min-height,
+   padding) */
+.wp-block-cover.m-cover {
+  font-family:
+    var(--font-naiv);
+  min-height:
+    clamp(240px, 40vw, 480px);
+  padding: var(--pad-band);
+  text-align: center;
+}
+
+/* Texts: centred, readable
+   line length */
+.m-cover
+  [class*="inner-container"] {
+  align-items: center;
+  max-width: 800px;
+}
+
+/* Site name */
+.m-cover h1 {
+  font-size: var(--fs-hero);
+}
+
+/* Subtitle */
+.m-cover h1 + p {
+  font-size:
+    var(--fs-hero-sub);
+  font-weight:
+    var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+/* Introduction: body font
+   instead of Naiv, a little
+   apart from the subtitle */
+.m-cover .m-intro {
+  font-family:
+    var(--font-base);
+  margin-top: var(--space-m);
+}
+
+/* Animated waves: SVG drawn
+   once when the page opens */
+.wp-block-cover.m-cover::after
+  {
+  background:
+    var(--c-blue) url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' width='1920' height='768' vi\
+ewBox='-116.39 -33.52 444.44 1\
+77.78'%3E%3Cstyle%3Epath{anima\
+tion:d .5s linear backwards}@k\
+eyframes d{from{stroke-dashoff\
+set:1}}%3C/style%3E%3CclipPath\
+ id='a'%3E%3Cpath d='M1.4 38.9\
+c-.3 .2-.8 .7-1.1 1.3-.4 .8-.4\
+ 1.2-.1 2.7 .1 .9 .7 2.5 1.2 3\
+.4 .4 1 1.9 3.7 3.3 6.1 1.3 2.\
+4 3.8 6.4 5.4 8.9 1.7 2.4 4 5.\
+7 5.2 7.3 1.3 1.5 3.3 4 4.6 5.\
+5 1.3 1.5 4.3 4.5 6.5 6.7 2.3 \
+2.2 5.4 5 6.9 6.2 1.5 1.2 3.8 \
+3 5.2 3.9 1.3 .9 3.7 2.5 5.4 3\
+.6 1.7 1 4.5 2.6 6.3 3.5 1.9 1\
+ 5.2 2.5 7.4 3.4 2.3 1 6 2.3 8\
+.2 3.1 2.3 .7 5.8 1.8 7.7 2.3 \
+2 .5 5.4 1.2 7.7 1.7 2.2 .4 6.\
+1 1 8.5 1.3 2.4 .3 6.2 .7 8.4 \
+.8 2.7 .2 5.9 .2 9.4 0 2.9-.1 \
+6.9-.4 8.9-.6 2-.3 5.1-.7 6.9-\
+1 1.8-.3 4.9-.9 6.9-1.3 1.9-.5\
+ 5-1.2 6.8-1.7 1.8-.5 4.9-1.5 \
+7-2.2 2.1-.7 5.1-1.8 6.8-2.5 1\
+.7-.7 4.6-1.9 6.6-2.7 2-.9 5.8\
+-2.6 8.6-3.9 2.8-1.2 10.3-4.7 \
+16.7-7.8 6.4-3 12.8-6 14.3-6.6\
+ 1.4-.7 3.5-1.6 4.6-2 1.1-.5 3\
+.1-1.2 4.5-1.7 1.4-.5 3.2-1 4-\
+1.1 1.4-.3 1.6-.4 1.6-1 0-.5-.\
+2-.7-.6-.7-.3 0-1.5 .3-2.7 .6-\
+1.2 .3-3.6 1.1-5.3 1.7-1.8 .6-\
+4.9 1.9-6.9 2.7-2.1 .9-7.7 3.4\
+-12.5 5.6-4.8 2.1-10.2 4.6-12.\
+1 5.4-1.9 .8-5 2.1-6.9 2.8-1.9\
+ .8-5.2 2.1-7.4 2.8-2.3 .9-5.4\
+ 1.7-7.3 2.1-1.8 .4-4.7 .9-6.5\
+ 1.2-1.7 .3-4.9 .8-7 1.1-2.1 .\
+3-5.7 .7-7.9 .9-2.3 .2-7.2 .5-\
+11 .6-4.4 .1-8.5 0-11.3-.2-2.4\
+-.2-6.2-.6-8.6-.9-2.3-.4-6.2-1\
+.1-8.6-1.6-2.4-.5-6.6-1.7-9.4-\
+2.7-2.7-.9-6.3-2.2-7.9-2.9-1.6\
+-.7-4.6-2.1-6.8-3.1-2.1-1.1-5-\
+2.7-6.4-3.5-1.5-.8-4.3-2.6-6.4\
+-3.9-2-1.4-5.4-3.7-7.4-5.3-2-1\
+.5-5-3.8-6.6-5.2-1.6-1.3-5.1-4\
+.4-7.7-6.9-2.6-2.4-7-6.8-9.9-9\
+.8-2.8-3-6.1-6.6-7.4-8.1-1.2-1\
+.4-3.2-3.6-4.4-4.7-1.5-1.6-2.6\
+-2.4-3.8-3-1-.5-2-.9-2.4-.8-.4\
+ 0-.9 .1-1.2 .2z'/%3E%3C/clipP\
+ath%3E%3CclipPath id='b'%3E%3C\
+path d='M14.1 29.7c-.7 .7-.7 .\
+9-.6 2.7 .1 1.5 .4 2.4 1 3.6 .\
+4 .9 1.6 3.2 2.7 5.2 1.1 1.9 2\
+.5 4.4 3.1 5.5 .7 1.1 2.1 3.3 \
+3.1 4.8 1 1.5 2.9 4.1 4.1 5.8 \
+1.3 1.7 3.5 4.4 5 6 1.4 1.6 3.\
+7 3.9 5 5.1 1.3 1.3 3.5 3.2 5 \
+4.4 1.4 1.2 3.6 2.8 4.9 3.7 1.\
+2 .9 3.4 2.3 4.7 3.2 1.4 .9 3.\
+9 2.4 5.6 3.3 1.7 .9 4.4 2.2 6\
+ 2.9 1.6 .8 4.2 1.9 5.9 2.6 1.\
+7 .6 4.8 1.6 7 2.3 2.2 .6 5.5 \
+1.4 7.3 1.8 1.8 .4 4.3 .8 5.4 \
+.9 1.2 .2 3.4 .5 4.9 .6 1.5 .1\
+ 5.5 .3 8.8 .3 3.6 0 7.5-.2 9.\
+9-.4 2.2-.3 5.6-.8 7.5-1.1 2-.\
+4 5.3-1.1 7.3-1.6 2-.5 5.4-1.4\
+ 7.5-2.1 2.1-.7 5.8-2 8.1-2.8 \
+2.3-.9 6-2.4 8.2-3.4 2.2-.9 7.\
+3-3.2 11.4-5.1 4.1-1.9 11.7-5.\
+5 16.9-7.9 5.2-2.5 11.1-5.2 13\
+.1-6 2-.9 5.2-2.1 7-2.8 1.9-.6\
+ 4.6-1.4 5.9-1.8 1.3-.3 3.1-.6\
+ 4.1-.7 1.6-.2 1.7-.2 1.8-.9 0\
+-.6-.1-.8-.4-.8-.3 0-1.6 .2-3 \
+.5-1.4 .2-4 .8-5.7 1.3-1.8 .5-\
+4.8 1.5-6.8 2.3-1.9 .7-6.7 2.7\
+-10.5 4.4-3.9 1.7-9.7 4.4-13 5\
+.8-3.3 1.5-8.1 3.6-10.7 4.7-2.\
+7 1.1-6.9 2.8-9.6 3.7-3.9 1.5-\
+5.5 1.9-9.2 2.5-2.5 .5-6.8 1.1\
+-9.5 1.4-2.8 .4-7.1 .8-9.6 1-2\
+.7 .2-7.2 .2-11.1 .2-3.7-.1-8.\
+1-.4-9.9-.6-1.8-.2-5.1-.8-7.3-\
+1.2-2.2-.5-5.6-1.3-7.7-1.9-2-.\
+6-5.3-1.7-7.4-2.5-2-.8-5.4-2.4\
+-7.5-3.4-2.1-1.1-4.9-2.6-6.2-3\
+.3-1.3-.8-3.8-2.4-5.6-3.6-1.7-\
+1.1-4.3-2.9-5.7-4-1.4-1-4-3.1-\
+5.9-4.7-1.9-1.6-5.5-4.7-8-7-2.\
+5-2.3-6.9-6.8-9.9-10-3-3.2-6.4\
+-6.9-7.5-8.2-1.1-1.3-2.6-2.9-3\
+.4-3.5-.8-.6-1.9-1.3-2.4-1.5-.\
+5-.2-1.5-.4-2.2-.4-1 0-1.3 .1-\
+1.9 .7z'/%3E%3C/clipPath%3E%3C\
+clipPath id='c'%3E%3Cpath d='M\
+27.6 20c-.7 .6-.8 .7-.8 2.6 0 \
+1.9 .1 2.1 1.8 5.5 .9 1.9 2.5 \
+5 3.5 6.7 1 1.8 2.9 4.9 4.3 6.\
+9 1.3 2 3.5 5 4.8 6.6 1.2 1.6 \
+3.7 4.3 5.3 6.1 1.7 1.7 4.3 4.\
+1 5.7 5.4 1.5 1.3 3.9 3.1 5.3 \
+4.2 1.5 1 4.1 2.7 5.8 3.7 1.8 \
+1 4.5 2.4 6.1 3.1 1.6 .7 3.9 1\
+.6 5 2 1.2 .4 3.4 1.1 4.9 1.6 \
+1.6 .4 4.3 1 6.1 1.4 1.9 .4 5 \
+.9 7 1.1 2.1 .2 6.7 .5 10.2 .6\
+ 4.1 .1 7.6 0 9.6-.2 1.6-.1 4.\
+4-.5 6-.8 1.7-.3 4.5-.9 6.3-1.\
+3 1.7-.4 4.7-1.3 6.6-1.9 1.9-.\
+6 5.3-1.8 7.7-2.8 2.3-.9 6.5-2\
+.6 9.2-3.9 2.8-1.2 8.9-4 13.5-\
+6.2 4.7-2.2 11.4-5.3 15-7 3.5-\
+1.7 8.1-3.8 10.2-4.6 2-.9 5-2.\
+1 6.7-2.7 1.7-.6 4.1-1.4 5.3-1\
+.7 1.2-.4 3.4-1 4.8-1.2 1.3-.3\
+ 3.5-.7 4.9-.8 1.3-.2 2.5-.3 2\
+.8-.3 .3 0 .5-.2 .5-.7 0-.6-.1\
+-.6-1.5-.6-.8 0-2.8 .2-4.6 .5-\
+1.7 .3-4 .8-5.2 1.1-1.1 .3-3.6\
+ 1-5.4 1.6-1.8 .6-5.4 1.9-7.9 \
+2.9-2.6 1-7.8 3.3-11.7 5-3.8 1\
+.8-9.7 4.4-13.1 5.9-3.3 1.5-8 \
+3.5-10.4 4.5-2.4 .9-6 2.2-7.8 \
+2.9-2.4 .8-4.7 1.4-7.1 1.7-1.9\
+ .3-5.2 .8-7.2 1-2.1 .2-6 .5-8\
+.8 .6-3 .2-6.9 .2-9.8 0-2.6-.1\
+-6.1-.4-7.8-.6-1.6-.3-4.3-.7-5\
+.9-1.1-1.6-.3-4-.9-5.3-1.3-1.3\
+-.4-3.8-1.2-5.4-1.9-1.7-.7-4.7\
+-2-6.7-3-1.9-1-4.8-2.6-6.4-3.6\
+-1.6-.9-4.3-2.7-6-3.9-1.7-1.2-\
+4.3-3.2-6-4.5-1.6-1.3-4.3-3.6-\
+6-5.2-1.8-1.6-6.2-5.9-9.8-9.6-\
+3.7-3.6-7.5-7.7-8.5-8.9-1.1-1.\
+3-2.4-2.7-3.1-3.3-.6-.6-1.7-1.\
+3-2.5-1.6-.7-.4-1.8-.7-2.4-.7-\
+.8 0-1.3 .2-1.8 .7z'/%3E%3C/cl\
+ipPath%3E%3CclipPath id='d'%3E\
+%3Cpath d='M41.6 9.9c-.4 .2-.9\
+ .8-1.2 1.4-.5 .9-.5 1.3-.4 2.\
+5 .2 1.1 1 2.9 2.8 6.5 1.3 2.8\
+ 3.3 6.5 4.4 8.3 1.1 1.8 2.7 4\
+.2 3.5 5.4 .9 1.2 2.5 3.3 3.7 \
+4.7 1.2 1.4 3.4 3.8 5 5.3 1.6 \
+1.5 4.1 3.7 5.5 4.8 1.5 1.1 3.\
+9 2.7 5.3 3.5 1.5 .9 3.9 2.2 5\
+.4 2.9 1.6 .7 4.4 1.8 6.3 2.4 \
+1.8 .6 4.6 1.4 6.2 1.7 1.5 .3 \
+4 .8 5.5 1 1.6 .2 5.3 .5 8.4 .\
+5 4.3 .2 6.3 .1 9.1-.2 2-.3 4.\
+8-.7 6.2-1 1.5-.3 4.2-1 6.1-1.\
+5 1.9-.5 5.1-1.5 7-2.2 2-.7 5.\
+4-2.1 7.7-3 2.2-.9 7.7-3.4 12.\
+2-5.4 4.4-2.1 11-5.1 14.5-6.8 \
+3.6-1.7 8.7-4.1 11.4-5.3 2.7-1\
+.2 6.3-2.7 7.9-3.4 1.7-.7 4.7-\
+1.7 6.7-2.4 1.9-.6 5-1.5 6.8-2\
+ 1.9-.4 4.5-1 5.9-1.2 1.3-.2 3\
+.8-.5 5.3-.6 0 0 2.9-.2 2.9-.2\
+ 0 0 0-1.5 0-1.5-3.2 .3-5.5 .5\
+-7.2 .7-1.7 .2-4.3 .7-5.9 1.1-\
+1.6 .3-4.3 1-6 1.5-1.7 .5-4.8 \
+1.6-6.9 2.4-2.1 .8-6.1 2.4-8.8\
+ 3.5-2.8 1.2-8.5 3.7-12.7 5.7-\
+4.3 1.9-9.2 4.1-11 4.9-1.8 .8-\
+5.1 2.2-7.3 3.1-2.2 .8-5.7 2.1\
+-7.8 2.8-2.8 1-4.7 1.4-6.9 1.7\
+-1.7 .2-4.7 .6-6.7 .7-2.2 .2-6\
+.4 .3-10.1 .2-4.8-.1-7.1-.3-9.\
+5-.7-1.8-.3-4.4-.9-5.8-1.2-1.5\
+-.4-3.8-1.1-5.2-1.7-1.4-.5-4.1\
+-1.7-6-2.6-1.9-.9-5.1-2.8-7.1-\
+4.1-2-1.3-4.7-3.1-5.8-4-1.2-.9\
+-3.7-3-5.6-4.6-1.9-1.6-6.1-5.5\
+-9.4-8.7-3.3-3.3-6.9-7.1-8.2-8\
+.5-1.2-1.4-2.8-3.1-3.4-3.8-.7-\
+.7-1.7-1.5-2.4-1.9-.7-.4-1.8-.\
+8-2.5-.9-.9-.1-1.5 0-1.9 .2z'/\
+%3E%3C/clipPath%3E%3CclipPath \
+id='e'%3E%3Cpath d='M54.8 .5c-\
+.5 .2-1 .6-1.2 .8-.1 .3-.2 1.3\
+-.1 2.4 .1 1.9 .2 2.2 2.5 6.9 \
+1.3 2.7 3.1 6.1 4.1 7.7 .9 1.5\
+ 2.4 3.8 3.2 5 .9 1.2 2.7 3.4 \
+4 5 1.4 1.5 3.5 3.8 4.9 4.9 1.\
+3 1.2 3.5 2.9 4.8 3.8 1.4 .9 3\
+.9 2.4 5.7 3.2 1.7 .9 4.2 2 5.\
+5 2.4 1.3 .4 3.7 1 5.3 1.3 1.6\
+ .3 4.6 .7 6.6 .8 2.1 .1 5.1 .\
+1 6.8 0 1.6-.1 4.3-.5 5.9-.8 1\
+.6-.3 4.4-1 6.1-1.5 1.8-.5 4.9\
+-1.5 7-2.4 2.1-.8 5.8-2.3 8.1-\
+3.3 2.3-1 7.7-3.5 12-5.5 4.3-2\
+ 10.5-4.9 13.8-6.5 3.3-1.5 7.7\
+-3.6 9.8-4.5 2.1-1 5.3-2.3 7.1\
+-3.1 1.9-.7 4.8-1.8 6.6-2.5 1.\
+9-.6 5-1.6 7.1-2.2 2-.6 5.1-1.\
+3 6.8-1.7 1.8-.3 4.7-.8 6.5-1 \
+1.8-.3 4.4-.4 5.6-.4 0 0 2.4 0\
+ 2.4 0 0 0 0-1.8 0-1.8-4.8 .4-\
+7.5 .6-9.1 .9-1.6 .2-4.6 .7-6.\
+7 1.2-2 .4-5.5 1.3-7.8 1.9-2.2\
+ .7-6.1 2-8.6 2.9-2.5 1-6 2.4-\
+7.9 3.2-1.9 .8-8.5 3.7-14.6 6.\
+4-6.1 2.8-13 5.9-15.3 6.8-2.4 \
+1-5.9 2.4-7.8 3.1-2 .7-4.3 1.4\
+-5.2 1.7-.9 .2-3.3 .5-5.5 .6-2\
+.1 .2-5.1 .3-6.6 .3-1.5 0-4-.1\
+-5.6-.3-1.6-.1-4.1-.5-5.5-.8-1\
+.3-.3-3.5-.9-4.7-1.3-1.3-.5-3.\
+2-1.3-4.4-1.9-1.2-.6-3.2-1.7-4\
+.5-2.5-1.3-.8-3.2-2-4.2-2.8-1-\
+.7-3.1-2.3-4.5-3.5-1.5-1.1-4.2\
+-3.5-6.1-5.2-1.9-1.7-5.5-5.1-8\
+-7.7-2.4-2.5-5.4-5.6-6.5-6.8-1\
+.3-1.6-2.4-2.5-3.4-3-.9-.4-1.8\
+-.7-2.5-.7-.6 0-1.4 .2-1.9 .5z\
+'/%3E%3C/clipPath%3E%3Cg fill=\
+'none' stroke='%23f59c00' stro\
+ke-width='16' stroke-linecap='\
+round' stroke-dasharray='1 2'%\
+3E%3Cpath clip-path='url(%23a)\
+' pathLength='1' d='M1.5 39.2c\
+77.8 125 188.2 36.6 209.3 35.8\
+'/%3E%3Cpath clip-path='url(%2\
+3b)' style='animation-delay:0.\
+07s' pathLength='1' d='M14.9 2\
+9.2c71.6 117 169.3 27.2 196.6 \
+28.7'/%3E%3Cpath clip-path='ur\
+l(%23c)' style='animation-dela\
+y:0.13s' pathLength='1' d='M28\
+.6 19.4c65.4 106.7 145.1 21.3 \
+182.3 22.3'/%3E%3Cpath clip-pa\
+th='url(%23d)' style='animatio\
+n-delay:0.20s' pathLength='1' \
+d='M41.6 9.9c57.6 94.1 123.4 1\
+4.9 169.5 15'/%3E%3Cpath clip-\
+path='url(%23e)' style='animat\
+ion-delay:0.27s' pathLength='1\
+' d='M55.5 .3c44.8 81.4 103.3 \
+8.8 155.2 8'/%3E%3C/g%3E%3C/sv\
+g%3E") center / cover
+      no-repeat;
+  content: "";
+  display: block;
+  inset: 0;
+  min-height: 0;
+  position: absolute;
+  z-index: 0;
+}
+
+/* Overlay and texts above the
+   waves */
+.wp-block-cover.m-cover >
+  .wp-block-cover__background,
+.wp-block-cover.m-cover >
+  [class*="inner-container"] {
+  z-index: 1;
+}
+
+/* Fields / Methods tiles */
+/* Group .m-reveal inside a
+   Cover block */
+.m-reveal {
+  align-items: center;
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+/* Hidden part: collapsed (no
+   height, no stack gap) and
+   transparent */
+.m-reveal :is(.m-lead,
+  .wp-block-buttons) {
+  /* cancels the gap above it
+     */
+  margin-top:
+    calc(-1 * var(--gap));
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-block: 0;
+  transition:
+    margin-top 0.6s
+      var(--ease-out),
+    max-height 0.6s
+      var(--ease-out),
+    opacity 0.7s ease-in-out,
+    padding-block 0.6s
+      var(--ease-out);
+}
+
+/* Revealed part: max-height
+   only needs to exceed the
+   real height; the vertical
+   padding leaves room for the
+   button's lift on hover */
+.wp-block-cover:has(.m-reveal
+  ):is(:hover, :focus-within)
+  .m-reveal :is(.m-lead,
+  .wp-block-buttons) {
+  margin-top: 0;
+  max-height: 10rem;
+  opacity: 1;
+  padding-block:
+    var(--space-xs);
+}
+
+/* Touch screens have no hover:
+   show everything */
+@media (hover: none) {
+  .m-reveal :is(.m-lead,
+    .wp-block-buttons) {
+    margin-top: 0;
+    max-height: none;
+    opacity: 1;
+  }
+
+}
+
+/* Phone: less padding */
+@media (max-width: 640px) {
+  .m-reveal {
+    padding:
+      var(--space-l)
+        var(--space-m);
+  }
+
+}
+
+/* ========================= */
+/* 19. ACCESSIBILITY & MOTION
+   */
+
+/* Visible keyboard focus on
+   links, buttons, summaries
+   and form fields */
+:focus-visible {
+  border-radius:
+    var(--radius-xs);
+  outline:
+    var(--thick-s) solid
+      var(--c-orange);
+  outline-offset: 3px;
+}
+
+/* "Reduce motion" system
+   setting: no animations,
+   nothing hidden behind a
+   hover. !important: beats the
+   core or GeneratePress rule
+   */
+@media (prefers-reduced-motion:
+  reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:
+      0.01ms !important;
+    transition-duration:
+      0.01ms !important;
+  }
+
+  .m-card:hover {
+    scale: 1;
+  }
+
+  .m-reveal :is(.m-lead,
+    .wp-block-buttons) {
+    margin-top: 0;
+    max-height: none;
+    opacity: 1;
+  }
+
+}
+
+/* ========================= */
+/* 20. LINE CHART */
+
+.m-linechart {
+  --gap: var(--space-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.m-linechart__head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap:
+    var(--space-s)
+      var(--space-m);
+}
+
+.m-linechart__big {
+  color: var(--tx-heading);
+  font-size: var(--fs-stat);
+  font-weight:
+    var(--fw-semibold);
+  letter-spacing:
+    var(--ls-tight);
+  line-height: var(--lh-tight);
+}
+
+.m-linechart__growth {
+  background:
+    var(--c-orange-t);
+  border-radius:
+    var(--radius-pill);
+  color: var(--tx-strong);
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  padding: 0 var(--space-s);
+}
+
+/* Plot: one column per point
+   */
+.entry-content
+  .m-linechart__plot {
+  background:
+    repeating-linear-gradient(
+      to top, var(--line-light)
+      0 1px, transparent 1px
+      33.2%);
+  display: flex;
+  height:
+    clamp(160px, 20vw, 250px);
+  list-style: none;
+  margin: var(--space-l) 0;
+  padding: 0;
+}
+
+.m-linechart__plot li {
+  --y1:
+    calc(100% - 100% * var(--v)
+      / var(--max));
+  --y2:
+    calc(100% - 100% *
+      var(--next, 0) /
+      var(--max));
+  flex: 1;
+  position: relative;
+}
+
+.entry-content
+  .m-linechart__plot li::marker
+  {
+  content: none;
+}
+
+/* Area and line up to the next
+   point */
+.m-linechart__plot
+  li:not(:last-child)::before,
+.m-linechart__plot
+  li:not(:last-child)::after {
+  content: "";
+  inset: 0 -50% 0 50%;
+  position: absolute;
+}
+
+.m-linechart__plot li::before {
+  background:
+    linear-gradient(var(
+      --tx-heading),
+      transparent);
+  clip-path:
+    polygon(-1px var(--y1),
+      calc(100% + 1px)
+      var(--y2),
+      calc(100% + 1px) 100%,
+      -1px 100%);
+  opacity: 0.35;
+}
+
+.m-linechart__plot li::after {
+  background:
+    var(--tx-heading);
+  clip-path:
+    polygon(-1px
+      calc(var(--y1) - 2px),
+      calc(100% + 1px)
+      calc(var(--y2) - 2px),
+      calc(100% + 1px)
+      calc(var(--y2) + 2px),
+      -1px
+      calc(var(--y1) + 2px));
+}
+
+/* Label of the point (year) */
+.m-linechart__plot span {
+  font-size: var(--fs-s);
+  left: 50%;
+  position: absolute;
+  top:
+    calc(100% + var(--space-s)
+      );
+  transform: translateX(-50%);
+}
+
+/* Value, with its dot below */
+.m-linechart__plot b {
+  bottom:
+    calc(100% * var(--v) /
+      var(--max));
+  color: var(--tx-strong);
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  left: 50%;
+  line-height: 1;
+  padding-bottom: 14px;
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.m-linechart__plot b::after {
+  background: var(--c-light);
+  border:
+    3px solid
+      var(--tx-heading);
+  border-radius: 50%;
+  bottom: -8px;
+  box-sizing: border-box;
+  content: "";
+  height: 16px;
+  left: calc(50% - 8px);
+  position: absolute;
+  width: 16px;
+}
+
+/* Last point: orange, with a
+   halo */
+.m-linechart__plot
+  li:last-child b {
+  color: var(--c-orange);
+  font-size: var(--fs-l);
+  padding-bottom: 20px;
+}
+
+.m-linechart__plot
+  li:last-child b::after {
+  background: var(--c-orange);
+  border: 0;
+  box-shadow:
+    0 0 0 8px
+      var(--c-orange-s);
+}
+
+/* Phone, 9+ points: every
+   other label */
+@media (max-width: 640px) {
+  .m-linechart__plot:has(
+    li:nth-child(9))
+    li:nth-last-child(even)
+    span {
+    display: none;
+  }
+
+}
+
+/* ========================= */
+/* 21. SEGMENTED BAR */
+
+.m-segments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+/* Colors, in order (then again
+   from the first) */
+.m-segments > * >
+  :nth-child(6n+1) {
+  --seg: var(--c-navy);
+  --seg-on: var(--c-light);
+}
+
+.m-segments > * >
+  :nth-child(6n+2) {
+  --seg: var(--c-blue);
+  --seg-on: var(--c-light);
+}
+
+.m-segments > * >
+  :nth-child(6n+3) {
+  --seg:
+    color-mix(in srgb,
+      var(--c-blue) 40%,
+      var(--c-white));
+  --seg-on: var(--c-navy);
+}
+
+.m-segments > * >
+  :nth-child(6n+4) {
+  --seg: var(--c-orange);
+  --seg-on: var(--c-navy);
+}
+
+.m-segments > * >
+  :nth-child(6n+5) {
+  --seg:
+    color-mix(in srgb,
+      var(--c-orange) 40%,
+      var(--c-white));
+  --seg-on: var(--c-navy);
+}
+
+.m-segments > * >
+  :nth-child(6n) {
+  --seg: var(--c-text);
+  --seg-on: var(--c-light);
+}
+
+.m-segments__bar {
+  border-radius:
+    var(--radius-m);
+  display: flex;
+  gap: 4px;
+  height: 3.5rem;
+  overflow: hidden;
+}
+
+.m-segments__bar span {
+  align-items: center;
+  background: var(--seg);
+  color: var(--seg-on);
+  display: flex;
+  flex: var(--n) 1 0;
+  font-size: var(--fs-l);
+  font-weight:
+    var(--fw-semibold);
+  justify-content: center;
+  min-width: 2.2rem;
+  transition:
+    opacity var(--trans-time);
+}
+
+.m-segments__bar:hover
+  span:not(:hover) {
+  opacity: 0.35;
+}
+
+/* Legend */
+.entry-content
+  .m-segments__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap:
+    var(--space-s)
+      var(--space-l);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.m-segments__legend li {
+  align-items: center;
+  display: flex;
+  gap: var(--space-s);
+}
+
+.entry-content
+  .m-segments__legend
+  li::marker {
+  content: none;
+}
+
+.m-segments__legend li::before
+  {
+  background: var(--seg);
+  border-radius:
+    var(--radius-xs);
+  content: "";
+  height: 0.9em;
+  width: 0.9em;
+}
+
+.m-segments__legend b {
+  color: var(--tx-strong);
+  font-weight:
+    var(--fw-semibold);
+}
+
+@media (max-width: 640px) {
+  .m-segments__bar {
+    height: 2.75rem;
+  }
+
+  .m-segments__bar span {
+    font-size: var(--fs-base);
+    min-width: 1.75rem;
+  }
+
+  .entry-content
+    .m-segments__legend {
+    flex-direction: column;
+  }
+
+}
+
+/* ========================= */
+/* 22. CHARTS: ENTRANCE */
+
+/* They draw themselves while
+   scrolling into view;
+   complete in browsers without
+   this feature */
+@media screen and (
+  prefers-reduced-motion:
+  no-preference) {
+  @supports (
+    animation-timeline: view())
+    {
+    .m-linechart__plot,
+    .m-segments__bar {
+      animation:
+        m-draw linear both;
+      animation-range:
+        entry 0% entry 100%;
+      animation-timeline:
+        view();
+    }
+
+  }
+
+}
+
+@keyframes m-draw {
+  from {
+    clip-path:
+      inset(-60px 100% -60px
+        -60px);
+  }
+
+  to {
+    clip-path: inset(-60px);
+  }
+
+}
+
+/* ========================= */
+/* 23. SHOW MORE */
+
+/* Details block "m-showmore"
+   right after a grid or group:
+   the rest of a long list */
+.m-showmore {
+  --gap: var(--space-m);
+  display: grid;
+}
+
+/* Line behind the pill */
+.m-showmore::before {
+  align-self: center;
+  border-top:
+    var(--thick-xs) solid
+      var(--line);
+  content: "";
+  grid-area: 1 / 1;
+}
+
+.m-showmore > summary {
+  align-items: center;
+  background: var(--c-white);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-t);
+  border-radius:
+    var(--radius-pill);
+  box-shadow:
+    var(--space-m) 0
+      var(--c-light),
+    calc(-1 * var(--space-m)) 0
+      var(--c-light);
+  color: var(--c-blue);
+  display: flex;
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  gap: var(--space-s);
+  grid-area: 1 / 1;
+  justify-self: center;
+  letter-spacing:
+    var(--ls-wide);
+  padding:
+    var(--space-xs)
+      var(--space-xs)
+      var(--space-xs)
+      var(--space-m);
+  position: relative;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.m-showmore > summary:hover {
+  background: var(--c-white);
+}
+
+.m-showmore >
+summary::-webkit-details-marker
+  {
+  display: none;
+}
+
+/* Round button with the arrow
+   */
+.m-showmore > summary::after {
+  background:
+    var(--c-blue) url(
+"data:image/svg+xml,%3Csvg xml\
+ns='http://www.w3.org/2000/svg\
+' viewBox='0 0 36 36' fill='no\
+ne' stroke='white' stroke-widt\
+h='2'%3E%3Cpath d='m13 16 5 5 \
+5-5'/%3E%3C/svg%3E") center /
+      contain;
+  border-radius: 50%;
+  content: "";
+  height: 2.25rem;
+  transition:
+    background-color
+      var(--trans-time),
+    transform
+      var(--trans-time);
+  width: 2.25rem;
+}
+
+.m-showmore >
+  summary:hover::after {
+  background-color:
+    var(--c-orange);
+}
+
+/* Open: "Show less", arrow up
+   */
+.m-showmore[open] > summary {
+  font-size: 0;
+}
+
+.m-showmore[open] >
+  summary::before {
+  content: "Show less";
+  font-size: var(--fs-s);
+}
+
+.m-showmore[open] >
+  summary::after {
+  transform: rotate(180deg);
+}
+
+/* Pill below the open part,
+   where the browser supports
+   it */
+@supports
+  selector(::details-content) {
+  .m-showmore[open]::before,
+  .m-showmore[open] > summary {
+    grid-row: 2;
+  }
+
+  .m-showmore::details-content
+    {
+    grid-area: 1 / 1;
+    margin-bottom:
+      var(--space-m);
+  }
+
+  .m-showmore > * + * {
+    margin-top: 0;
+  }
+
+}
+
+.m-showmore .is-layout-grid {
+  gap: var(--space-m);
+}
+
+/* Closed: the last row above
+   fades out */
+.entry-content :has(+
+  .m-showmore:not([open])) {
+  -webkit-mask-image:
+    linear-gradient(to top,
+      transparent, #000 8rem);
+  mask-image:
+    linear-gradient(to top,
+      transparent, #000 8rem);
+}
+
+/* ========================= */
+/* 24. COVER WITH "REDUCE
+   MOTION" */
+
+/* The waves appear already
+   drawn. !important: beats the
+   rule of section 19 */
+@media (prefers-reduced-motion:
+  reduce) {
+  .wp-block-cover.m-cover {
+    background: var(--c-blue);
+  }
+
+.wp-block-cover.m-cover::after
+    {
+    animation:
+      m-still 1s step-end
+        !important;
+  }
+
+}
+
+@keyframes m-still {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+/* ========================= */
+/* 25. BLOCK EDITOR */
+
+/* Only while editing: light
+   box, widths and headings as
+   on the site. !important:
+   beats the editor and
+   GeneratePress rules */
+.is-root-container {
+  background: var(--c-light);
+  border-radius:
+    var(--radius-m);
+  display: flex;
+  flex-direction: column;
+  font-family:
+    var(--font-base);
+  gap: var(--space-xxl);
+  padding: var(--pad-page);
+}
+
+.editor-post-title {
+  color: var(--c-light);
+  font-family:
+    var(--font-base);
+  font-size: var(--fs-h1);
+  font-weight:
+    var(--fw-semibold);
+  text-align: center;
+}
+
+/* Blocks fill their group */
+.is-root-container .wp-block {
+  margin-block: 0;
+  margin-inline: 0 !important;
+  max-width: none !important;
+}
+
+.is-root-container
+  [class*="group__inner"] {
+  display: contents;
+}
+
+.is-root-container .m-header
+  .wp-block-group {
+  flex: 1;
+}
+
+.is-root-container
+  .wp-block:is(.m-intro,
+  .m-lead) {
+  max-width:
+    var(--measure) !important;
+}
+
+/* Headings */
+.is-root-container
+  :is(h1, h2, h3, h4) {
+  font-family:
+    var(--font-base);
+  font-weight:
+    var(--fw-semibold);
+  letter-spacing:
+    var(--ls-tight);
+  line-height: var(--lh-tight);
+}
+
+.is-root-container
+  :is(h1, h2, h3) {
+  color: var(--tx-heading);
+}
+
+.is-root-container h2 {
+  font-size: var(--fs-h2);
+}
+
+.is-root-container h3,
+.is-root-container .m-card h2 {
+  font-size: var(--fs-h3);
+}
+
+.is-root-container h4 {
+  color: var(--tx-strong);
+  font-size: var(--fs-h4);
+}
+
+.is-root-container .m-list h3 {
+  color: var(--tx-strong);
+  font-size: var(--fs-xl);
+}
+
+.is-root-container .m-cover h1
+  {
+  font-family:
+    var(--font-naiv);
+  font-size: var(--fs-hero);
+}
+
+/* Cover: texts above the waves
+   */
+.is-root-container .m-cover
+  [class*="cover__inner"] {
+  max-width: 800px !important;
+  z-index: 1;
+}
+
+/* Logos keep a fixed height */
+.is-root-container .m-logo-v
+  img {
+  height:
+    var(--logo-v) !important;
+}
+
+.is-root-container .m-logo-h
+  img {
+  height:
+    var(--logo-h) !important;
+}
+
+/* Hidden parts of the home
+   tiles: always visible */
+.is-root-container .m-reveal
+  :is(.m-lead,
+  .wp-block-buttons) {
+  margin-top: 0;
+  max-height: none;
+  opacity: 1;
+}
+
+/* ========================= */
+/* 26. POSTS */
+
+/* No date, author, comments
+   and previous/next links */
+.single .entry-meta,
+.single .post-navigation,
+.single .comments-area {
+  display: none;
+}
+
+/* Tags as pills */
+.m-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.m-tags a {
+  background: var(--c-blue-t);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-s);
+  border-radius:
+    var(--radius-pill);
+  font-size: var(--fs-s);
+  padding: 0 var(--space-s);
+}
+
+.m-tags
+.wp-block-post-terms__separator
+  {
+  display: none;
+}
+
+/* Automatic lists (Query
+   Loop): no bullets, no box
+   around the content of each
+   post */
+.entry-content
+  .wp-block-post-template {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry-content
+  .wp-block-post-template > li
+  {
+  margin: 0;
+}
+
+.entry-content
+  .wp-block-post-template >
+  li::marker {
+  content: none;
+}
+
+.wp-block-post-template
+  .entry-content {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.wp-block-query {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+/* ========================= */
+/* 27. PROJECT CARDS */
+
+/* The list shows the project
+   itself: here only logo,
+   title, three facts and
+   people */
+.m-projects .m-project {
+  --gap: var(--space-m);
+}
+
+.m-projects .m-project
+  .m-header {
+  flex-direction:
+    column-reverse;
+  gap: var(--space-m);
+}
+
+.m-projects .m-project
+  .m-logo-h img {
+  height: var(--logo-h);
+}
+
+.m-projects :is(
+  .m-project__intro,
+  .m-project__partners,
+  .m-project__info h3,
+  .m-people__role) {
+  display: none;
+}
+
+.m-projects .m-project__info
+  .m-feature:not(:nth-child(n+3
+  ):nth-child(-n+5)) {
+  display: none;
+}
+
+.m-projects .m-project__people
+  {
+  border-top:
+    var(--thick-xs) solid
+      var(--line);
+  order: 1;
+  padding-top: var(--space-m);
+  --gap: var(--space-xs);
+}
+
+.m-projects .m-project__people
+  h3 {
+  color: var(--tx-accent);
+  font-size: var(--fs-s);
+  letter-spacing:
+    var(--ls-wide);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.m-projects .m-people {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap:
+    var(--space-xs)
+      var(--space-m);
+}
+
+.m-projects .m-people__name {
+  color: var(--tx-body);
+  font-weight:
+    var(--fw-normal);
+}
+
+/* Read more: same look as the
+   buttons */
+.m-projects .wp-block-read-more
+  {
+  align-self: center;
+  background:
+    linear-gradient(var(--btn),
+      var(--btn)) left / 0%
+      100% no-repeat;
+  border:
+    var(--thick-s) solid
+      var(--btn);
+  border-radius:
+    var(--radius-s);
+  color: var(--btn);
+  font-size: var(--fs-s);
+  line-height: var(--lh-mid);
+  padding:
+    var(--space-xs)
+      var(--space-s);
+  text-transform: uppercase;
+  transition:
+    background-size
+      var(--trans-time),
+    color var(--trans-time);
+}
+
+.m-projects
+  .wp-block-read-more:is(
+  :hover, :focus) {
+  background-size: 100% 100%;
+  color: var(--btn-on);
+}
+
+/* ========================= */
+/* 28. TAG AND CATEGORY PAGES
+   */
+
+/* Same look as the search
+   results */
+.archive .page-header {
+  background: transparent;
+  text-align: center;
+}
+
+.archive .page-header h1 {
+  color: var(--c-orange);
+  font-size: var(--fs-h3);
+  letter-spacing:
+    var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.archive .page-header h1 span {
+  color: var(--c-light);
+  display: block;
+  font-size: var(--fs-h1);
+  letter-spacing:
+    var(--ls-tight);
+  margin-top: var(--space-s);
+  text-transform: none;
+}
+
+.archive .site-main
+  .inside-article {
+  background: var(--c-light);
+  border:
+    var(--thick-xs) solid
+      var(--c-white-30);
+  border-radius:
+    var(--radius-m);
+  box-shadow: var(--shadow-l);
+  padding: var(--pad-box);
+}
+
+.archive .site-main
+  .entry-header {
+  justify-self: stretch;
+  width: auto;
+}
+
+.archive .site-main
+  .entry-title {
+  font-size: var(--fs-h2);
+  text-align: left;
+}
+
+.archive .site-main
+  .entry-title a {
+  color: var(--tx-link);
+}
+
+.archive .site-main
+  .entry-title a:hover {
+  color: var(--tx-link-hover);
+}
+
+.archive .site-main
+  .entry-title a::after {
+  margin-left: var(--space-s);
+}
+
+.archive .entry-summary {
+  margin-top: var(--space-m);
+}
+
+.archive .entry-summary p {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.archive .entry-summary
+  .read-more {
+  display: none;
+}
+
+.archive .site-main
+  .inside-article {
+  position: relative;
+}
+
+.archive .site-main
+  .entry-title a::before {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.archive .site-main
+  .inside-article:hover
+  .entry-title a {
+  color: var(--tx-link-hover);
+}
+
+.archive .site-main
+  .inside-article:hover
+  .entry-title a::after {
+  transform: translateX(4px);
+}
+
+.archive .entry-title a::after
+  {
+  content: "→";
+  display: inline-block;
+  margin-left: var(--space-xs);
+  transition:
+    transform
+      var(--trans-time);
+}
+
+.archive .entry-title
+  a:hover::after {
+  transform: translateX(4px);
+}
+
+.archive .site-main .entry-meta
+  {
+  display: none;
+}
+
+.archive .page-header h1 {
+  color: var(--c-light);
+  font-size: var(--fs-h1);
+  letter-spacing:
+    var(--ls-tight);
+  text-transform: none;
+}
+
+/* ========================= */
+/* 29. LATEST NEWS */
+
+/* Same synced pattern in the
+   home page and in the
+   sidebar: the sidebar shows
+   only the first news */
+.sidebar .m-latest-news
+  .m-feature {
+  border: 0;
+  padding: 0;
+  --gap: var(--space-xs);
+}
+
+.sidebar .m-latest-news
+  .m-feature ~ .m-feature {
+  display: none;
+}
+
+.sidebar .m-latest-news
+  .m-eyebrow {
+  color: var(--tx-body);
+  font-weight:
+    var(--fw-normal);
+}
+
+.sidebar .m-latest-news .m-more
+  a::after {
+  display: none;
+}
+
+/* ========================= */
+/* 30. PUBLICATIONS */
+
+/* TablePress table shown as
+   cards */
+.tablepress.m-pubs {
+  display: block;
+  margin: 0;
+}
+
+.tablepress:is(.m-pubs,
+  .m-pubs-side) > thead {
+  display: none;
+}
+
+.tablepress.m-pubs > tbody {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns:
+    minmax(0, 1fr);
+}
+
+.tablepress.m-pubs > tbody > tr
+  {
+  align-content: flex-start;
+  align-items: center;
+  background:
+    var(--c-white-30);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-t);
+  border-radius:
+    var(--radius-m);
+  box-shadow: var(--shadow-s);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  padding: var(--pad-box);
+  position: relative;
+  transition:
+    background
+      var(--trans-time),
+    border-color
+      var(--trans-time),
+    box-shadow
+      var(--trans-time);
+}
+
+.tablepress.m-pubs > tbody >
+  tr:hover {
+  background:
+    var(--c-white-60);
+  border-color:
+    var(--c-blue-s);
+  box-shadow: var(--shadow-m);
+}
+
+.tablepress:is(.m-pubs,
+  .m-pubs-side) > tbody > tr >
+  td {
+  background: none;
+  border: 0;
+  color: var(--tx-body);
+  display: block;
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0;
+}
+
+.tablepress.m-pubs > tbody > tr
+  > :is(.column-1, .column-2) {
+  flex: 0 0 auto;
+}
+
+.tablepress.m-pubs > tbody > tr
+  > .column-2 {
+  color: var(--tx-strong);
+  font-weight:
+    var(--fw-semibold);
+}
+
+/* Title: the arrow button is
+   part of the same link */
+.tablepress.m-pubs > tbody > tr
+  > .column-4 {
+  font-size: var(--fs-h3);
+  font-weight:
+    var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.m-pubs .column-4 a::after {
+  align-items: center;
+  border:
+    var(--thick-s) solid
+      var(--btn);
+  border-radius:
+    var(--radius-s);
+  color: var(--btn);
+  content: "↗";
+  content: "↗" / "";
+  display: flex;
+  font-size: var(--fs-s);
+  height: 2.2rem;
+  justify-content: center;
+  position: absolute;
+  right: var(--pad-box);
+  top:
+    calc(var(--pad-box) - 5px);
+  transition:
+    background
+      var(--trans-time);
+  width: 2.6rem;
+}
+
+.m-pubs .column-4 a:is(:hover,
+  :focus-visible)::after {
+  background: var(--btn);
+  color: var(--btn-on);
+}
+
+.tablepress.m-pubs > tbody > tr
+  > .column-5 {
+  color: var(--tx-strong);
+  font-size: var(--fs-l);
+  line-height: var(--lh-mid);
+}
+
+/* Abstract: same bar as the
+   other details blocks */
+.m-pubs .m-details summary {
+  background:
+    var(--c-white-30);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-t);
+  border-radius:
+    var(--radius-s);
+  cursor: pointer;
+  padding:
+    var(--space-s)
+      var(--space-m);
+  transition:
+    background
+      var(--trans-time),
+    border-color
+      var(--trans-time),
+    transform
+      var(--trans-time);
+}
+
+.m-pubs .m-details
+  summary:hover {
+  background:
+    var(--c-white-60);
+  border-color:
+    var(--c-blue-s);
+  transform: var(--lift);
+}
+
+.m-pubs .m-details[open]
+  summary {
+  margin-bottom:
+    var(--space-m);
+}
+
+@media (prefers-reduced-motion:
+  no-preference) {
+  .m-pubs
+details[open]::details-content
+    {
+    animation:
+      m-details-open
+        var(--trans-time);
+  }
+
+}
+
+/* Home: cards side by side, no
+   abstract */
+.tablepress.m-pubs--home >
+  tbody {
+  grid-template-columns:
+    repeat(auto-fit, minmax(
+      min(16rem, 100%), 1fr));
+}
+
+.tablepress.m-pubs--home >
+  tbody > tr > .column-6 {
+  display: none;
+}
+
+.m-band--dark
+  .tablepress.m-pubs > tbody >
+  tr {
+  background:
+    var(--c-white-10);
+  border-color:
+    var(--c-white-10);
+}
+
+/* Sidebar: compact list */
+.tablepress.m-pubs-side {
+  display: block;
+  margin: 0;
+}
+
+.tablepress.m-pubs-side > tbody
+  {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns:
+    minmax(0, 1fr);
+}
+
+.tablepress.m-pubs-side > tbody
+  > tr {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.tablepress.m-pubs-side > tbody
+  > tr > td {
+  flex: none;
+  max-width: 100%;
+}
+
+.tablepress.m-pubs-side > tbody
+  > tr > .column-3 {
+  order: -2;
+}
+
+.tablepress.m-pubs-side > tbody
+  > tr > .column-2 {
+  color: var(--tx-strong);
+  font-weight:
+    var(--fw-semibold);
+  order: -1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tablepress.m-pubs-side > tbody
+  > tr >
+  :is(.column-1, .column-4) {
+  font-size: var(--fs-s);
+}
+
+.tablepress.m-pubs-side > tbody
+  > tr > .column-1 {
+  order: 1;
+}
+
+/* Filters */
+.m-pubfilter {
+  background:
+    var(--c-white-30);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-t);
+  border-radius:
+    var(--radius-m);
+  display: grid;
+  gap: var(--space-m);
+  padding: var(--space-m);
+}
+
+.m-pubfilter fieldset {
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.m-pubfilter legend {
+  color: var(--tx-strong);
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  letter-spacing:
+    var(--ls-wide);
+  margin-bottom:
+    var(--space-s);
+  padding: 0;
+  text-transform: uppercase;
+}
+
+.m-pubfilter label {
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-s);
+  border-radius:
+    var(--radius-pill);
+  color: var(--tx-link);
+  cursor: pointer;
+  font-size: var(--fs-s);
+  line-height: var(--lh-mid);
+  padding: 4px 12px;
+  position: relative;
+}
+
+.m-pubfilter label:hover {
+  background:
+    var(--c-white-60);
+}
+
+.m-pubfilter
+  label:has(:checked) {
+  background: var(--c-blue);
+  color: var(--c-white);
+}
+
+.m-pubfilter
+  label:has(:focus-visible) {
+  outline:
+    2px solid var(--c-orange);
+  outline-offset: 2px;
+}
+
+.m-pubfilter input {
+  cursor: pointer;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+}
+
+/* Search box and counter above
+   the cards */
+.dt-container:has(.m-pubs--list
+  ) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.dt-container
+  .dt-layout-table:has(
+  .m-pubs--list) {
+  order: 1;
+}
+
+.dt-container:has(.m-pubs--list
+  ) .dt-layout-row {
+  display: block;
+  margin: 0;
+}
+
+.dt-container:has(.m-pubs--list
+  ) .dt-layout-row:empty {
+  display: none;
+}
+
+.dt-container:has(.m-pubs--list
+  ) .dt-layout-cell {
+  display: block;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.dt-container:has(.m-pubs--list
+  ) .dt-search {
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+
+.dt-container:has(.m-pubs--list
+  ) .dt-search label {
+  text-align: left;
+  color: var(--tx-strong);
+  display: block;
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  letter-spacing:
+    var(--ls-wide);
+  margin-bottom:
+    var(--space-xs);
+  text-transform: uppercase;
+}
+
+.dt-container:has(.m-pubs--list
+  ) .dt-search input {
+  background:
+    var(--c-white-30);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-s);
+  border-radius:
+    var(--radius-s);
+  color: var(--c-strong);
+  height: var(--space-l);
+  margin: 0;
+  padding: var(--space-s);
+  width: 100%;
+}
+
+.dt-container:has(.m-pubs--list
+  ) .dt-search input:focus {
+  background:
+    var(--c-white-60);
+  border-color: var(--c-blue);
+}
+
+.dt-container:has(.m-pubs--list
+  ) .dt-info {
+  color: var(--tx-strong);
+  font-size: var(--fs-s);
+  font-weight:
+    var(--fw-semibold);
+  padding: 0;
+}
+
+/* The counter knows only the
+   search: hidden when a filter
+   is on */
+body:has(.m-pubfilter label ~
+  label :checked) .dt-info {
+  display: none;
+}
+
+/* Filter rules: types, then
+   years from 2011 to 2035 */
+body:has(#pub-tpaper:checked)
+  .m-pubs--list tr:not(:has(
+  .m-badge--paper)),
+body:has(
+  #pub-tproceeding:checked)
+  .m-pubs--list tr:not(:has(
+  .m-badge--proceeding)),
+body:has(#pub-tchapter:checked)
+  .m-pubs--list tr:not(:has(
+  .m-badge--chapter)),
+body:has(#pub-tpreprint:checked
+  ) .m-pubs--list tr:not(:has(
+  .m-badge--preprint)),
+body:has(#pub-tother:checked)
+  .m-pubs--list tr:not(:has(
+  .m-badge--other)),
+body:has(#pub-y2011:checked)
+  .m-pubs--list
+  tr:not(:has(.y2011)),
+body:has(#pub-y2012:checked)
+  .m-pubs--list
+  tr:not(:has(.y2012)),
+body:has(#pub-y2013:checked)
+  .m-pubs--list
+  tr:not(:has(.y2013)),
+body:has(#pub-y2014:checked)
+  .m-pubs--list
+  tr:not(:has(.y2014)),
+body:has(#pub-y2015:checked)
+  .m-pubs--list
+  tr:not(:has(.y2015)),
+body:has(#pub-y2016:checked)
+  .m-pubs--list
+  tr:not(:has(.y2016)),
+body:has(#pub-y2017:checked)
+  .m-pubs--list
+  tr:not(:has(.y2017)),
+body:has(#pub-y2018:checked)
+  .m-pubs--list
+  tr:not(:has(.y2018)),
+body:has(#pub-y2019:checked)
+  .m-pubs--list
+  tr:not(:has(.y2019)),
+body:has(#pub-y2020:checked)
+  .m-pubs--list
+  tr:not(:has(.y2020)),
+body:has(#pub-y2021:checked)
+  .m-pubs--list
+  tr:not(:has(.y2021)),
+body:has(#pub-y2022:checked)
+  .m-pubs--list
+  tr:not(:has(.y2022)),
+body:has(#pub-y2023:checked)
+  .m-pubs--list
+  tr:not(:has(.y2023)),
+body:has(#pub-y2024:checked)
+  .m-pubs--list
+  tr:not(:has(.y2024)),
+body:has(#pub-y2025:checked)
+  .m-pubs--list
+  tr:not(:has(.y2025)),
+body:has(#pub-y2026:checked)
+  .m-pubs--list
+  tr:not(:has(.y2026)),
+body:has(#pub-y2027:checked)
+  .m-pubs--list
+  tr:not(:has(.y2027)),
+body:has(#pub-y2028:checked)
+  .m-pubs--list
+  tr:not(:has(.y2028)),
+body:has(#pub-y2029:checked)
+  .m-pubs--list
+  tr:not(:has(.y2029)),
+body:has(#pub-y2030:checked)
+  .m-pubs--list
+  tr:not(:has(.y2030)),
+body:has(#pub-y2031:checked)
+  .m-pubs--list
+  tr:not(:has(.y2031)),
+body:has(#pub-y2032:checked)
+  .m-pubs--list
+  tr:not(:has(.y2032)),
+body:has(#pub-y2033:checked)
+  .m-pubs--list
+  tr:not(:has(.y2033)),
+body:has(#pub-y2034:checked)
+  .m-pubs--list
+  tr:not(:has(.y2034)),
+body:has(#pub-y2035:checked)
+  .m-pubs--list
+  tr:not(:has(.y2035)) {
+  display: none !important;
+}
