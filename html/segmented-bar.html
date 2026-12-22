@@ -1,12 +1,18 @@
+<!--
+Segmented bar. One <span> per category and one <li> in the legend, in the same order.
+--n: value of the category; it sets the width of the segment.
+Write each value three times: in --n, in the segment and in the legend.
+Colors follow the order; from the 7th category they repeat.
+-->
 <div class="m-segments">
-<div aria-hidden="true" class="m-segments__bar">
-<span style="--n:10">10</span>
-<span style="--n:20">20</span>
-<span style="--n:30">30</span>
-</div>
-<ul class="m-segments__legend">
-<li><b>First category</b> 10</li>
-<li><b>Second category</b> 20</li>
-<li><b>Third category</b> 30</li>
-</ul>
+  <div aria-hidden="true" class="m-segments__bar">
+    <span style="--n:10">10</span>
+    <span style="--n:20">20</span>
+    <span style="--n:30">30</span>
+  </div>
+  <ul class="m-segments__legend">
+    <li><b>First category</b> 10</li>
+    <li><b>Second category</b> 20</li>
+    <li><b>Third category</b> 30</li>
+  </ul>
 </div>
