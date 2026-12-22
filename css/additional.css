@@ -4078,56 +4078,6 @@ h='2'%3E%3Cpath d='m13 16 5 5 \
   line-height: var(--lh-mid);
 }
 
-/* Abstract: same bar as the
-   other details blocks */
-.m-pubs .m-details summary {
-  background:
-    var(--c-white-30);
-  border:
-    var(--thick-xs) solid
-      var(--c-blue-t);
-  border-radius:
-    var(--radius-s);
-  cursor: pointer;
-  padding:
-    var(--space-s)
-      var(--space-m);
-  transition:
-    background
-      var(--trans-time),
-    border-color
-      var(--trans-time),
-    transform
-      var(--trans-time);
-}
-
-.m-pubs .m-details
-  summary:hover {
-  background:
-    var(--c-white-60);
-  border-color:
-    var(--c-blue-s);
-  transform: var(--lift);
-}
-
-.m-pubs .m-details[open]
-  summary {
-  margin-bottom:
-    var(--space-m);
-}
-
-@media (prefers-reduced-motion:
-  no-preference) {
-  .m-pubs
-details[open]::details-content
-    {
-    animation:
-      m-details-open
-        var(--trans-time);
-  }
-
-}
-
 /* Home: cards side by side, no
    abstract */
 .tablepress.m-pubs--home >
@@ -4473,4 +4423,53 @@ body:has(#pub-y2035:checked)
   .m-pubs--list
   tr:not(:has(.y2035)) {
   display: none !important;
+}
+
+/* Abstract: same bar as the
+   other details blocks */
+.m-pubs .m-details summary {
+  background:
+    var(--c-white-30);
+  border:
+    var(--thick-xs) solid
+      var(--c-blue-t);
+  border-radius:
+    var(--radius-s);
+  cursor: pointer;
+  padding:
+    var(--space-s)
+      var(--space-m);
+  transition:
+    background
+      var(--trans-time),
+    border-color
+      var(--trans-time),
+    transform
+      var(--trans-time);
+}
+
+.m-pubs .m-details
+  summary:hover {
+  background:
+    var(--c-white-60);
+  border-color:
+    var(--c-blue-s);
+  transform: var(--lift);
+}
+
+.m-pubs .m-details[open]
+  summary {
+  margin-bottom:
+    var(--space-m);
+}
+
+@media (prefers-reduced-motion:
+  no-preference) {
+  .m-pubs
+details[open]::details-content
+    {
+    animation:
+      m-details-open
+        var(--trans-time);
+  }
 }
