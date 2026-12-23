@@ -27,11 +27,8 @@ html/
 patterns/
   software-page.html                page of a software
   software-card.html                card for the software list
-  project-funded.html               post of a funded project
-  project-industrial-collaboration.html
-                                    post of an industrial collaboration
-  project-network.html              post of a network project
-  projects-list.html                automatic list of projects (one per category)
+  project.html                      post of a project, for every category
+  projects-list.html                automatic list of projects (one page per category)
   book-card.html                    card for the books list
   news-card.html                    card for the news list
   latest-news-home.html             latest news, home page (synced pattern)
@@ -126,6 +123,8 @@ Colors and font sizes are **not** set in the Customizer: the CSS handles them.
 | `m-center` | Group | centered content |
 | `m-header` (+ `m-header--inline-mobile`) | Group | two blocks side by side, stacked on phones (`--inline-mobile`: side by side there too) |
 | `m-profile` | Group | page of a software or project |
+| `m-project` (+ `m-project--plain`) | Group, together with `m-profile` | page of a project / of a project without acronym |
+| `m-fact` | Group, together with `m-feature` | fact of a project also shown in the list |
 | `m-intro` / `m-lead` | Paragraph | opening text of a page / of a section |
 | `m-eyebrow` | Paragraph | small uppercase label |
 | `m-highlight` | inline text | emphasized text |
@@ -142,7 +141,8 @@ Colors and font sizes are **not** set in the Customizer: the CSS handles them.
 | `m-links` | Group (Paragraphs with a link) | numbered link rows |
 | `m-contacts` › `m-contacts__office`, `__email`, `__website` | Group › Paragraphs | contact lines with icons |
 | `m-icon` + `m-icon--factory` / `--school` / `--network` / `--blog` / `--slides` / `--videos` | Heading or Paragraph | icon above or beside the text |
-| `m-people` › `m-people__name`, `m-people__role` | Group › Paragraphs | names and roles in two columns |
+| `m-people` › `m-people__name`, `m-people__role` | Group › Paragraphs | names and roles in two columns (software) |
+| `m-people` + `m-people--names` › `m-people__name` | Group › Paragraphs | names only, side by side (projects) |
 | `m-button-software` + `m-button-software--source` / `--docs` / `--tutorial` | Button | fixed width, with icon |
 | `m-logo-h` / `m-logo-v` | Image | horizontal / vertical logo, book cover |
 | `m-img-v` / `m-illustration` | Image | small image beside the text / framed diagram |
@@ -159,11 +159,24 @@ Colors and font sizes are **not** set in the Customizer: the CSS handles them.
 | Section | How it works | To add an item |
 |---|---|---|
 | Software | One page per software (parent: *Software*) and a list of cards | New page from `software-page`, then a `software-card` in the list |
-| Projects | WordPress posts, one category per project type; the lists update by themselves | New post from a `project-*` pattern, with its category, tags and date (the year is shown) |
+| Projects | WordPress posts in five categories; the lists update by themselves, newest first | See below |
 | Books | Cards on one page | `book-card` in the list, then add the cover |
 | News | Cards on one page, linking to sissa.it | `news-card` at the top of the list, then update the *Latest news* pattern (home) and the sidebar widget |
 | Publications | TablePress table; home and sidebar update by themselves | See below |
 | Charts | *Custom HTML* blocks | Change the values in the block, as explained in its first comment |
+
+### Add a project
+
+1. Create a post from the `project` pattern. Title: the acronym, or the full title if there is no acronym.
+2. No acronym? Delete the `ACRONYM` line and add the class `m-project--plain` to the outer group.
+3. Fill in the texts and add the logo. If something is missing, delete its whole block. People are listed by name only, without roles.
+4. The cards in the list show only the facts with the class `m-fact`: use it on three at most.
+5. Choose **one** category and add the tags, using the existing ones:
+   - *Sectors:* Naval & Marine, Manufacturing & Materials, Energy & Environment, Health & Life Sciences, Mobility & Infrastructure, Education & Public Services.
+   - *Methods:* Reduced Order Modeling, Scientific Machine Learning, AI & Data-Driven Methods, Numerical Methods for PDEs, Computational Fluid Dynamics, Optimization & Control, Continuum Mechanics, Uncertainty Quantification & Data Assimilation.
+6. Set the date to 2 January of the start year. It is not shown: it only sorts the list, newest first. If the start year is unknown, use a date in 2000, so the project goes last.
+
+To publish many projects at once, import them as *private*, not as drafts: WordPress replaces the dates of drafts with today's.
 
 ### Add a publication
 
@@ -190,7 +203,7 @@ The CSS already covers the years 2011–2035 (section 26).
 4. Set the permalinks (see *Site-wide settings*).
 5. Create the patterns from `patterns/` (not the two sidebar files, which go in the widgets). Only `latest-news-home.html` is a **synced** pattern.
 6. Create the *Software* page with its cards, and one child page per software. The *Read more* link of a card is relative: `slug/`.
-7. Create a category and a page for each project type, with the same slug (e.g. `funded-projects`). Paste `projects-list.html` into each page and choose its category in the Query Loop filters.
+7. Create a category and a page for each project type, with the same slug: `industrial-collaborations`, `european-international-research`, `national-research`, `innovation-technology-transfer`, `other-projects`. Paste `projects-list.html` into each page and choose its category in the Query Loop filters.
 8. Import the latest CSV export of the publications table into TablePress, or start from `publications-template.csv`. If its ID is not 1, change `id=1` in the three publications codes.
 9. Create the Books and News pages, with the cards one after another inside a Group block, and the Publications page. Then add the home and sidebar blocks. Link the "All …" buttons to their pages.
 10. Add the images from the Media Library backup: they are not in this repository.
