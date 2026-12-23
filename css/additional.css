@@ -1,12 +1,9 @@
-/* ==============================================================================================
+/* ==========================================================================================================
    MATHLAB: ADDITIONAL CSS
    Version 1.0.0 (2026-12-22)
-   Paste the whole file into Appearance › Customize › Additional CSS, with the GeneratePress theme
-   active.
-   This file holds the WHOLE design of the site: there is no child theme, no custom plugin and no
-   JavaScript.
-   The master copy lives on GitHub: change it there, then paste it here again, and raise "Version"
-   above.
+   Paste the whole file into Appearance › Customize › Additional CSS, with the GeneratePress theme active.
+   This file holds the WHOLE design of the site: there is no child theme, no custom plugin and no JavaScript.
+   The master copy lives on GitHub: change it there, then paste it here again, and raise "Version" above.
 
    HOW THIS STYLESHEET IS ORGANIZED
      01. Fonts
@@ -2537,7 +2534,8 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   transition:
     background var(--trans-time),
     border-color var(--trans-time),
-    box-shadow var(--trans-time);
+    box-shadow var(--trans-time),
+    scale var(--trans-time);
 }
 
 .tablepress.m-pubs > tbody > tr:hover {
@@ -2868,6 +2866,10 @@ body:has(#pub-y2035:checked) .m-pubs--list tr:not(:has(.y2035)) {
 @media (prefers-reduced-motion: no-preference) {
   .m-pubs details[open]::details-content {
     animation: m-details-open var(--trans-time);
+  }
+
+  .tablepress.m-pubs > tbody > tr:hover {
+    scale: 1.02;
   }
 }
 
