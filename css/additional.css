@@ -651,6 +651,11 @@ html body :where(.wp-block-group:not(.is-layout-flex, .is-layout-grid), .wp-bloc
   gap: var(--space-l);
 }
 
+/* Two Columns blocks in a row: more space between the rows */
+.wp-block-columns + .wp-block-columns {
+  margin-top: var(--space-m);
+}
+
 /* Grid block: default gap (a block-level "Block spacing" still wins, because core prints its CSS
    after this stylesheet) */
 .is-layout-grid {
