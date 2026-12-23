@@ -2270,6 +2270,13 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   }
 }
 
+/* Projects: names only, side by side */
+.m-people--names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-l);
+}
+
 /* --- Tags and automatic lists --- */
 
 /* Tags as pills */
@@ -2324,9 +2331,23 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   gap: var(--space-l);
 }
 
+/* --- Single project --- */
+
+/* The page title already shows the acronym, or the full title when there is no acronym */
+.single .m-project__acronym,
+.single .m-project--plain .m-header h2 {
+  display: none;
+}
+
+/* No acronym and no logo: no empty row on top */
+.single .m-project--plain .m-header:not(:has(img)) {
+  display: none;
+}
+
 /* --- Project cards --- */
 
-/* The list shows the project itself: here only logo, title, three facts and people */
+/* The list shows the project itself: here only logo, acronym, title, people and the facts marked
+   with m-fact (up to three) */
 .m-projects .m-project {
   --gap: var(--space-m);
 }
@@ -2340,11 +2361,16 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   height: var(--logo-h);
 }
 
-.m-projects :is(.m-project__intro, .m-project__partners, .m-project__info h3, .m-people__role) {
+/* The header is reversed: this puts the acronym above the title */
+.m-projects .m-project__acronym {
+  order: 1;
+}
+
+.m-projects :is(.m-project__intro, .m-project__partners, .m-project__info h3) {
   display: none;
 }
 
-.m-projects .m-project__info .m-feature:not(:nth-child(n+3):nth-child(-n+5)) {
+.m-projects .m-project__info .m-feature:not(.m-fact) {
   display: none;
 }
 
