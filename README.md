@@ -140,7 +140,7 @@ Colors and font sizes are **not** set in the Customizer: the CSS handles them.
 | `m-list-inline` (+ `m-list-inline--no-sep`) | Group | items on one line, with / without dots |
 | `m-links` | Group (Paragraphs with a link) | numbered link rows |
 | `m-contacts` › `m-contacts__office`, `__email`, `__website` | Group › Paragraphs | contact lines with icons |
-| `m-icon` + `m-icon--factory` / `--school` / `--network` / `--blog` / `--slides` / `--videos` | Heading or Paragraph | icon above or beside the text |
+| `m-icon` + `m-icon--factory` / `--school` / `--network` / `--globe` / `--landmark` / `--bulb` / `--blog` / `--slides` / `--videos` | Heading or Paragraph | icon above or beside the text |
 | `m-people` › `m-people__name`, `m-people__role` | Group › Paragraphs | names and roles in two columns (software) |
 | `m-button-software` + `m-button-software--source` / `--docs` / `--tutorial` | Button | fixed width, with icon |
 | `m-logo-h` / `m-logo-v` | Image | horizontal / vertical logo, book cover |
