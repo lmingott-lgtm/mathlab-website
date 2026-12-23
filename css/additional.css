@@ -2270,13 +2270,6 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   }
 }
 
-/* Projects: names only, side by side */
-.m-people--names {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-l);
-}
-
 /* --- Tags and automatic lists --- */
 
 /* Tags as pills */
@@ -2292,6 +2285,21 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   border-radius: var(--radius-pill);
   font-size: var(--fs-s);
   padding: 0 var(--space-s);
+}
+
+/* Sectors in orange, before the methods. A new sector must be added here, with its slug */
+.m-tags a:is(
+  [href*="/naval-marine"],
+  [href*="/manufacturing-materials"],
+  [href*="/energy-environment"],
+  [href*="/health-life-sciences"],
+  [href*="/mobility-infrastructure"],
+  [href*="/education-public-services"]
+) {
+  background: var(--c-orange-t);
+  border-color: var(--c-orange-s);
+  color: var(--c-orange);
+  order: -1;
 }
 
 .m-tags .wp-block-post-terms__separator {
@@ -2333,92 +2341,136 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 
 /* --- Single project --- */
 
-/* The page title already shows the acronym, or the full title when there is no acronym */
-.single .m-project__acronym,
-.single .m-project--plain .m-header h2 {
-  display: none;
+/* Facts, people and partners: label close to its text */
+.m-project .m-feature {
+  --gap: var(--space-xs);
 }
 
-/* No acronym and no logo: no empty row on top */
-.single .m-project--plain .m-header:not(:has(img)) {
-  display: none;
+.m-project__info .m-list-inline {
+  row-gap: var(--space-xs);
 }
 
 /* --- Project cards --- */
 
-/* The list shows the project itself: here only logo, acronym, title, people and the facts marked
-   with m-fact (up to three) */
-.m-projects .m-project {
-  --gap: var(--space-m);
+/* The list shows the project itself: here only logo, title, full name, intro and the facts marked
+   with m-fact. The wrappers disappear, so that all the parts sit on the grid of the card */
+.m-projects .m-card {
+  display: grid;
+  gap: 0 var(--space-l);
+  grid-template-columns: minmax(0, 1fr) 190px;
+  grid-template-rows: auto auto auto 1fr;
 }
 
-.m-projects .m-project .m-header {
-  flex-direction: column-reverse;
-  gap: var(--space-m);
+.m-projects .m-card :is(
+  .entry-content,
+  .wp-block-post-content,
+  .m-project,
+  .m-header,
+  .m-project__intro,
+  .m-project__info,
+  [class*="inner-container"]
+) {
+  display: contents;
 }
 
-.m-projects .m-project .m-logo-h img {
-  height: var(--logo-h);
-}
-
-/* The header is reversed: this puts the acronym above the title */
-.m-projects .m-project__acronym {
-  order: 1;
-}
-
-.m-projects :is(.m-project__intro, .m-project__partners, .m-project__info h3) {
+.m-projects .m-project :is(
+  .m-tags,
+  .m-project__intro p:not(.m-intro),
+  .m-project__info h3,
+  .m-project__info > .m-feature,
+  .m-project__info > [class*="inner-container"] > .m-feature,
+  .m-feature:not(.m-fact)
+) {
   display: none;
 }
 
-.m-projects .m-project__info .m-feature:not(.m-fact) {
-  display: none;
+/* Left: logo (if any), title, full name, intro */
+.m-projects .m-card .m-logo-h {
+  grid-area: 1 / 1;
+  margin-bottom: var(--space-m);
 }
 
-.m-projects .m-project__people {
-  --gap: var(--space-xs);
-
-  border-top: var(--thick-xs) solid var(--line);
-  order: 1;
-  padding-top: var(--space-m);
+.m-projects .m-card .m-logo-h img {
+  height: 48px;
 }
 
-.m-projects .m-project__people h3 {
-  color: var(--tx-accent);
-  font-size: var(--fs-s);
-  letter-spacing: var(--ls-wide);
+.m-projects .wp-block-post-title {
+  font-size: var(--fs-h3);
+  grid-area: 2 / 1;
   margin: 0;
-  text-transform: uppercase;
 }
 
-.m-projects .m-people {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-m);
+.m-projects .m-project h2 {
+  font-size: var(--fs-l);
+  grid-area: 3 / 1;
+  line-height: var(--lh-mid);
+  margin: var(--space-xs) 0 0;
 }
 
-.m-projects .m-people__name {
+.m-projects .m-project .m-intro {
   color: var(--tx-body);
-  font-weight: var(--fw-normal);
+  font-size: var(--fs-base);
+  grid-area: 4 / 1;
+  letter-spacing: var(--ls-body);
+  line-height: var(--lh-body);
+  margin-top: var(--space-m);
 }
 
-/* Read more: same look as the buttons */
+/* Right: facts in a column, under the arrow */
+.m-projects .m-project__info .wp-block-group.is-layout-grid {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  grid-area: 1 / 2 / 5 / 3;
+  margin-top: calc(2.2rem + var(--space-m));
+}
+
+/* Arrow (Read more block): same look as in the publications */
 .m-projects .wp-block-read-more {
-  align-self: center;
-  background: linear-gradient(var(--btn), var(--btn)) left / 0% 100% no-repeat;
+  align-items: center;
   border: var(--thick-s) solid var(--btn);
   border-radius: var(--radius-s);
   color: var(--btn);
+  display: flex;
   font-size: var(--fs-s);
-  line-height: var(--lh-mid);
-  padding: var(--space-xs) var(--space-s);
-  text-transform: uppercase;
-  transition: background-size var(--trans-time), color var(--trans-time);
+  height: 2.2rem;
+  justify-content: center;
+  position: absolute;
+  right: var(--pad-box);
+  top: var(--pad-box);
+  transition: background var(--trans-time), color var(--trans-time);
+  width: 2.6rem;
 }
 
-.m-projects .wp-block-read-more:is(:hover, :focus) {
-  background-size: 100% 100%;
+.m-projects .m-card:hover .wp-block-read-more,
+.m-projects .wp-block-read-more:focus-visible {
+  background: var(--btn);
   color: var(--btn-on);
+}
+
+/* Phone: one column, facts under the text two by two */
+@media (max-width: 640px) {
+  .m-projects .m-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .m-projects .m-card :is(.m-logo-h, .wp-block-post-title, h2) {
+    margin-right: var(--space-xl);
+  }
+
+  .m-projects .m-project__info .wp-block-group.is-layout-grid {
+    flex-flow: row wrap;
+    gap: var(--space-m) var(--space-s);
+    grid-area: 5 / 1;
+    margin-top: var(--space-m);
+  }
+
+  .m-projects .m-project__info .m-fact {
+    flex: 1 1 40%;
+    padding-left: var(--space-s);
+  }
 }
 
 /* ==============================================================================================
