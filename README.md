@@ -123,8 +123,8 @@ Colors and font sizes are **not** set in the Customizer: the CSS handles them.
 | `m-center` | Group | centered content |
 | `m-header` (+ `m-header--inline-mobile`) | Group | two blocks side by side, stacked on phones (`--inline-mobile`: side by side there too) |
 | `m-profile` | Group | page of a software or project |
-| `m-project` (+ `m-project--plain`) | Group, together with `m-profile` | page of a project / of a project without acronym |
-| `m-fact` | Group, together with `m-feature` | fact of a project also shown in the list |
+| `m-project` | Group, together with `m-profile` | page of a project |
+| `m-fact` | Group, together with `m-feature` | fact of a project also shown in its card |
 | `m-intro` / `m-lead` | Paragraph | opening text of a page / of a section |
 | `m-eyebrow` | Paragraph | small uppercase label |
 | `m-highlight` | inline text | emphasized text |
@@ -142,7 +142,6 @@ Colors and font sizes are **not** set in the Customizer: the CSS handles them.
 | `m-contacts` › `m-contacts__office`, `__email`, `__website` | Group › Paragraphs | contact lines with icons |
 | `m-icon` + `m-icon--factory` / `--school` / `--network` / `--blog` / `--slides` / `--videos` | Heading or Paragraph | icon above or beside the text |
 | `m-people` › `m-people__name`, `m-people__role` | Group › Paragraphs | names and roles in two columns (software) |
-| `m-people` + `m-people--names` › `m-people__name` | Group › Paragraphs | names only, side by side (projects) |
 | `m-button-software` + `m-button-software--source` / `--docs` / `--tutorial` | Button | fixed width, with icon |
 | `m-logo-h` / `m-logo-v` | Image | horizontal / vertical logo, book cover |
 | `m-img-v` / `m-illustration` | Image | small image beside the text / framed diagram |
@@ -167,13 +166,13 @@ Colors and font sizes are **not** set in the Customizer: the CSS handles them.
 
 ### Add a project
 
-1. Create a post from the `project` pattern. Title: the acronym, or the full title if there is no acronym.
-2. No acronym? Delete the `ACRONYM` line and add the class `m-project--plain` to the outer group.
+1. Create a post from the `project` pattern. Title: the acronym, or a short name if there is no acronym.
+2. Write the full name in the first heading.
 3. Fill in the texts and add the logo. If something is missing, delete its whole block. People are listed by name only, without roles.
-4. The cards in the list show only the facts with the class `m-fact`: use it on three at most.
+4. The card in the list shows logo, title, full name, introduction and the facts with the class `m-fact`: start year and program. If there is no program, give the class to the funder instead.
 5. Choose **one** category and add the tags, using the existing ones:
-   - *Sectors:* Naval & Marine, Manufacturing & Materials, Energy & Environment, Health & Life Sciences, Mobility & Infrastructure, Education & Public Services.
-   - *Methods:* Reduced Order Modeling, Scientific Machine Learning, AI & Data-Driven Methods, Numerical Methods for PDEs, Computational Fluid Dynamics, Optimization & Control, Continuum Mechanics, Uncertainty Quantification & Data Assimilation.
+   - *Sectors* (orange): Naval & Marine, Manufacturing & Materials, Energy & Environment, Health & Life Sciences, Mobility & Infrastructure, Education & Public Services. A new sector must also be added to the CSS (section 24, "Sectors in orange").
+   - *Methods* (blue): Reduced Order Modeling, Scientific Machine Learning, AI & Data-Driven Methods, Numerical Methods for PDEs, Computational Fluid Dynamics, Optimization & Control, Continuum Mechanics, Uncertainty Quantification & Data Assimilation.
 6. Set the date to 2 January of the start year. It is not shown: it only sorts the list, newest first. If the start year is unknown, use a date in 2000, so the project goes last.
 
 To publish many projects at once, import them as *private*, not as drafts: WordPress replaces the dates of drafts with today's.
