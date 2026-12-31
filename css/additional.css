@@ -2861,7 +2861,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   padding: 0;
 }
 
-/* The counter knows only the search: hidden when a filter is on */
+/* Counter of the publications shown: follows filters and search */
 .entry-content {
   counter-reset: pub;
 }
