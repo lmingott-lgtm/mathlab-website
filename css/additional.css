@@ -180,18 +180,30 @@
 
 /* Default scheme: light content background */
 :root {
-  --tx-heading: var(--c-blue); /* h1–h3 */
-  --tx-body: var(--c-text); /* paragraphs, list items */
-  --tx-strong: var(--c-strong); /* intro, lead, h4, labels */
-  --tx-accent: var(--c-orange); /* eyebrows, counters, intro strong */
-  --tx-label: var(--c-strong); /* labels inside features */
+  --tx-heading: var(--c-blue);   /* h1–h3 */
+  --tx-body: var(--c-text);      /* paragraphs, list items */
+  --tx-strong: var(--c-strong);  /* intro, lead, h4, labels */
+  --tx-accent: var(--c-blue);    /* eyebrows, counters, intro strong */
+  --tx-label: var(--c-strong);   /* labels inside features */
   --tx-link: var(--c-blue);
-  --tx-link-hover: var(--c-orange);
-  --line: var(--c-blue-s); /* feature borders */
+  --tx-link-hover: var(--c-navy);
+  --line: var(--c-blue-s);       /* feature borders */
   --line-light: var(--c-blue-t); /* separators, light borders */
-  --btn: var(--c-orange); /* button outline / text / fill */
-  --btn-on: var(--c-light); /* button text when filled */
-  --gap: var(--space-m); /* default vertical rhythm */
+  --btn: var(--c-orange);        /* button outline / text / fill */
+  --btn-on: var(--c-navy);       /* button text when filled */
+  --btn-text: var(--c-navy);     /* button text */
+  --focus: var(--c-blue);        /* keyboard focus */
+  --gap: var(--space-m);         /* default vertical rhythm */
+}
+
+/* Keyboard focus on dark backgrounds */
+.site-header,
+.site-footer,
+.m-indepth,
+.m-band--dark,
+.wp-block-cover:not(.is-light),
+.wp-block-search {
+  --focus: var(--c-orange);
 }
 
 /* Inverse scheme: light text, white eyebrows and light outline buttons (dark text when filled) on
@@ -210,6 +222,7 @@
   --line-light: var(--c-white-10);
   --btn: var(--c-light);
   --btn-on: var(--c-navy);
+  --btn-text: var(--c-light);
 }
 
 /* Tinted home band: separators slightly stronger on the blue tint */
@@ -227,6 +240,7 @@
 .wp-block-search {
   --btn: var(--c-light);
   --btn-on: var(--c-navy);
+  --btn-text: var(--c-light);
 }
 
 /* ==============================================================================================
@@ -290,6 +304,13 @@ body a {
 
 a:hover {
   color: var(--tx-link-hover);
+}
+
+/* Links inside a text: underlined, not only bold */
+.entry-content p:not([class*="m-"], .m-links p, .m-list p, .m-contacts p) a {
+  text-decoration: underline;
+  text-decoration-thickness: var(--thick-s);
+  text-underline-offset: 3px;
 }
 
 /* Bulleted lists */
@@ -399,7 +420,8 @@ body :is(.site, .site-header, .site-footer) {
 /* Menu entries – hover */
 .site-header .main-navigation .main-nav ul li:hover > a {
   background-color: var(--c-white-10);
-  color: var(--c-orange);
+  box-shadow: inset 0 -3px 0 var(--c-orange);
+  color: var(--c-light);
 }
 
 /* Submenu panel: drops down with a scale/fade animation */
@@ -474,6 +496,8 @@ body :is(.site, .site-header, .site-footer) {
 /* Desktop: on hover only the icon turns orange, no box around it */
 .site-header .main-navigation:not(.toggled) .main-nav ul li.m-social:hover > a {
   background-color: transparent;
+  box-shadow: none;
+  color: var(--c-orange);
 }
 
 /* Open mobile menu: text beside the icon */
@@ -569,8 +593,8 @@ E");
 
 /* Search field ("input" keeps specificity above GeneratePress' input[type]) */
 .wp-block-search input {
-  background: var(--c-white-30);
-  border: var(--thick-xs) solid var(--c-white-10);
+  background: var(--c-white-10);
+  border: var(--thick-xs) solid var(--c-white-60);
   border-radius: var(--radius-s);
   color: var(--c-light);
 }
@@ -693,7 +717,7 @@ body .wp-block-search__button {
   background: linear-gradient(var(--btn), var(--btn)) left / 0% 100% no-repeat;
   border: var(--thick-s) solid var(--btn);
   border-radius: var(--radius-s);
-  color: var(--btn);
+  color: var(--btn-text);
   font-size: var(--fs-s);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-body);
@@ -770,6 +794,22 @@ body .wp-block-search__button:is(:hover, :focus) {
   text-transform: uppercase;
 }
 
+/* Orange dash before the label (decoration only) */
+.m-eyebrow:not(
+  .m-feature .m-eyebrow,
+  .m-band--dark .m-eyebrow,
+  .m-indepth .m-eyebrow,
+  .wp-block-cover .m-eyebrow
+)::before {
+  background: var(--c-orange);
+  content: "";
+  display: inline-block;
+  height: 3px;
+  margin-right: var(--space-s);
+  vertical-align: middle;
+  width: 20px;
+}
+
 /* Highlight: emphasized inline text */
 .m-highlight {
   color: var(--tx-strong);
@@ -794,6 +834,7 @@ body .wp-block-search__button:is(:hover, :focus) {
 
 .m-badge--proceeding {
   background: var(--c-orange);
+  color: var(--c-navy);
 }
 
 .m-badge--other {
@@ -806,8 +847,8 @@ body .wp-block-search__button:is(:hover, :focus) {
 }
 
 .m-badge--chapter {
-  background: var(--c-orange-t);
-  color: var(--c-orange);
+  background: var(--c-orange-s);
+  color: var(--c-navy);
 }
 
 /* Keyword pill: blue or orange */
@@ -830,8 +871,8 @@ body .wp-block-search__button:is(:hover, :focus) {
 .m-keyword--o,
 .m-keyword--field {
   background: var(--c-orange-t);
-  border-color: var(--c-orange-s);
-  color: var(--c-orange);
+  border-color: var(--c-orange);
+  color: var(--c-navy);
 }
 
 /* Tag: small outlined label (e.g. "also PhD", "also MSc") */
@@ -860,9 +901,14 @@ body .wp-block-search__button:is(:hover, :focus) {
 
 /* Research group: dot in the group's color before the text */
 .m-resgroup::before {
-  color: var(--dot, currentColor);
-  content: "●";
+  background: var(--dot, currentColor);
+  border: var(--thick-xs) solid var(--c-navy);
+  border-radius: 50%;
+  content: "";
+  display: inline-block;
+  height: 0.7em;
   margin-right: var(--space-xs);
+  width: 0.7em;
 }
 
 .m-resgroup--rozza {
@@ -1682,6 +1728,11 @@ E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
   z-index: 0;
 }
 
+/* Darker veil, so the text is readable on the waves */
+body .wp-block-cover.m-cover > .wp-block-cover__background.has-background-dim {
+  opacity: 0.6;
+}
+
 /* Overlay and texts above the waves */
 .wp-block-cover.m-cover > .wp-block-cover__background,
 .wp-block-cover.m-cover > [class*="inner-container"] {
@@ -1693,6 +1744,11 @@ E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
   align-items: center;
   padding: var(--space-xl);
   text-align: center;
+}
+
+/* Label in full light, readable on the picture */
+.m-reveal .m-eyebrow {
+  color: var(--c-light);
 }
 
 /* Hidden part: collapsed (no height, no stack gap) and transparent */
@@ -1742,7 +1798,7 @@ E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
 /* Visible keyboard focus on links, buttons, summaries and form fields */
 :focus-visible {
   border-radius: var(--radius-xs);
-  outline: var(--thick-s) solid var(--c-orange);
+  outline: var(--thick-s) solid var(--c-focus);
   outline-offset: 3px;
 }
 
@@ -1943,7 +1999,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 }
 
 .m-showmore > summary:hover::after {
-  background-color: var(--c-orange);
+  background-color: var(--c-navy);
 }
 
 /* Open: "Show less", arrow up */
@@ -1979,12 +2035,6 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 
 .m-showmore .is-layout-grid {
   gap: var(--space-m);
-}
-
-/* Closed: the last row above fades out */
-:is(.entry-content, .is-root-container) :has(+ .m-showmore:not([open])) {
-  -webkit-mask-image: linear-gradient(to top, transparent, #000 8rem);
-  mask-image: linear-gradient(to top, transparent, #000 8rem);
 }
 
 /* ==============================================================================================
@@ -2102,14 +2152,14 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 
 /* Last point: orange, with a halo */
 .m-linechart__plot li:last-child b {
-  color: var(--c-orange);
+  color: var(--tx-strong);
   font-size: var(--fs-l);
   padding-bottom: 20px;
 }
 
 .m-linechart__plot li:last-child b::after {
   background: var(--c-orange);
-  border: 0;
+  border: 2px solid var(--c-blue);
   box-shadow: 0 0 0 8px var(--c-orange-s);
 }
 
@@ -2327,8 +2377,8 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   [href*="/education-public-services"]
 ) {
   background: var(--c-orange-t);
-  border-color: var(--c-orange-s);
-  color: var(--c-orange);
+  border-color: var(--c-orange);
+  color: var(--c-navy);
   order: -1;
 }
 
@@ -2463,7 +2513,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   background: linear-gradient(var(--btn), var(--btn)) left / 0% 100% no-repeat;
   border: var(--thick-s) solid var(--btn);
   border-radius: var(--radius-s);
-  color: var(--btn);
+  color: var(--btn-text);
   display: flex;
   font-size: var(--fs-s);
   height: 2.2rem;
@@ -2614,7 +2664,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   background: linear-gradient(var(--btn), var(--btn)) left / 0% 100% no-repeat;
   border: var(--thick-s) solid var(--btn);
   border-radius: var(--radius-s);
-  color: var(--btn);
+  color: var(--btn-text);
   content: "↗";
   content: "↗" / "";
   cursor: pointer;
@@ -2733,7 +2783,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 }
 
 .m-pubfilter label {
-  border: var(--thick-xs) solid var(--c-blue-s);
+  border: var(--thick-xs) solid var(--c-blue);
   border-radius: var(--radius-pill);
   color: var(--tx-link);
   cursor: pointer;
@@ -2753,7 +2803,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 }
 
 .m-pubfilter label:has(:focus-visible) {
-  outline: 2px solid var(--c-orange);
+  outline: 2px solid var(--c-focus);
   outline-offset: 2px;
 }
 
@@ -2811,7 +2861,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 
 .dt-container:has(.m-pubs--list) .dt-search input {
   background: var(--c-white-30);
-  border: var(--thick-xs) solid var(--c-blue-s);
+  border: var(--thick-xs) solid var(--c-blue);
   border-radius: var(--radius-s);
   color: var(--c-strong);
   height: var(--space-l);
@@ -2822,7 +2872,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 
 .dt-container:has(.m-pubs--list) .dt-search input:focus {
   background: var(--c-white-60);
-  border-color: var(--c-blue);
+  border: 2px solid;
 }
 
 .dt-container:has(.m-pubs--list) .dt-info {
