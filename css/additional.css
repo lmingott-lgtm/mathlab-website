@@ -2010,13 +2010,9 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 }
 
 /* Open: "Show less", arrow up */
-.m-showmore[open] > summary {
-  font-size: 0;
-}
-
-.m-showmore[open] > summary::before {
-  content: "Show less";
-  font-size: var(--fs-s);
+.m-showmore:not([open]) .m-showmore__less,
+.m-showmore[open] .m-showmore__more {
+  display: none;
 }
 
 .m-showmore[open] > summary::after {
@@ -3209,13 +3205,4 @@ body[data-resizable-iframe-connected] * {
 /* Cards do not grow under the pointer */
 .is-root-container .m-card:hover {
   scale: 1;
-}
-
-/* "Show more": the label stays editable when open */
-.is-root-container .m-showmore[open] > summary {
-  font-size: var(--fs-s);
-}
-
-.is-root-container .m-showmore[open] > summary::before {
-  content: none;
 }
