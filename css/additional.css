@@ -2676,7 +2676,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   box-sizing: border-box;
   color: var(--btn);
   content: "↗";
-  content: "↗" / "";
+  content: "↗" / " (opens in a new tab)";
   cursor: pointer;
   display: flex;
   font-size: var(--fs-s);
@@ -2695,6 +2695,10 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 .m-pubs .column-4 a:is(:hover, :focus-visible)::after {
   background-color: var(--btn-fill);
   color: var(--btn-on);
+}
+
+.m-pubs-side .column-4 a::after {
+  content: "" / " (opens in a new tab)";
 }
 
 .tablepress.m-pubs > tbody > tr > .column-5 {
