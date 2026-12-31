@@ -1798,7 +1798,7 @@ body .wp-block-cover.m-cover > .wp-block-cover__background.has-background-dim {
 /* Visible keyboard focus on links, buttons, summaries and form fields */
 :focus-visible {
   border-radius: var(--radius-xs);
-  outline: var(--thick-s) solid var(--c-focus);
+  outline: var(--thick-s) solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -2803,7 +2803,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 }
 
 .m-pubfilter label:has(:focus-visible) {
-  outline: 2px solid var(--c-focus);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
