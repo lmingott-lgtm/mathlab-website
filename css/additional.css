@@ -243,6 +243,7 @@
 .wp-block-search {
   --btn: var(--c-light);
   --btn-bg: color-mix(in srgb, var(--c-white) 15%, transparent);
+  --btn-fill: var(--c-light);
   --btn-on: var(--c-navy);
 }
 
