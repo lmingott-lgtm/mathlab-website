@@ -1895,15 +1895,20 @@ body .wp-block-cover.m-cover > .wp-block-cover__background.has-background-dim {
 
 /* Stat with a heading (number, h4, description): the description is ordinary text, with a little
    room around the heading */
-.m-stat p:first-child + h4 {
+.m-stat p:first-child + :is(h3, h4) {
   margin-top: var(--space-s);
 }
 
-.m-stat h4 ~ p {
+.m-stat :is(h3, h4) ~ p {
   color: var(--tx-body);
   font-size: var(--fs-base);
   letter-spacing: var(--ls-body);
   margin-top: var(--space-xs);
+}
+
+.m-stat h3 {
+  color: var(--tx-strong);
+  font-size: var(--fs-h4);
 }
 
 /* ==============================================================================================
