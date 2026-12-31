@@ -2958,6 +2958,27 @@ body:has(#pub-y2035:checked) .m-pubs--list tr:not(:has(.y2035)) {
   margin-bottom: var(--space-m);
 }
 
+.m-pubs .column-1::before {
+  content: "" / "Type: ";
+}
+
+.m-pubs .column-2::before {
+  content: "" / "Year: ";
+}
+
+.m-pubs .column-3::before {
+  content: "" / "Authors: ";
+}
+
+.m-pubs .column-4::before {
+  content: "" / "Title: ";
+}
+
+.m-pubs .column-5::before {
+  content: "" /
+    "Published in: ";
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .m-pubs details[open]::details-content {
     animation: m-details-open var(--trans-time);
