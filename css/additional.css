@@ -1758,39 +1758,6 @@ body .wp-block-cover.m-cover > .wp-block-cover__background.has-background-dim {
   color: var(--c-light);
 }
 
-/* Hidden part: collapsed (no height, no stack gap) and transparent */
-.m-reveal :is(.m-lead, .wp-block-buttons) {
-  /* cancels the gap above it */
-  margin-top: calc(-1 * var(--gap));
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  padding-block: 0;
-  transition:
-    margin-top 0.6s var(--ease-out),
-    max-height 0.6s var(--ease-out),
-    opacity 0.7s ease-in-out,
-    padding-block 0.6s var(--ease-out);
-}
-
-/* Revealed part: max-height only needs to exceed the real height; the vertical padding leaves room
-   for the button's lift on hover */
-.wp-block-cover:has(.m-reveal):is(:hover, :focus-within) .m-reveal :is(.m-lead, .wp-block-buttons) {
-  margin-top: 0;
-  max-height: 10rem;
-  opacity: 1;
-  padding-block: var(--space-xs);
-}
-
-/* Touch screens have no hover: show everything */
-@media (hover: none) {
-  .m-reveal :is(.m-lead, .wp-block-buttons) {
-    margin-top: 0;
-    max-height: none;
-    opacity: 1;
-  }
-}
-
 /* Phone: less padding */
 @media (max-width: 640px) {
   .m-reveal {
@@ -1821,12 +1788,6 @@ body .wp-block-cover.m-cover > .wp-block-cover__background.has-background-dim {
 
   .m-card:hover {
     scale: 1;
-  }
-
-  .m-reveal :is(.m-lead, .wp-block-buttons) {
-    margin-top: 0;
-    max-height: none;
-    opacity: 1;
   }
 
   /* Home cover: the waves appear already drawn. !important: beats the rule above */
@@ -3234,13 +3195,6 @@ body[data-resizable-iframe-connected] * {
 }
 
 /* --- Always visible and clickable --- */
-
-/* Home tiles: hidden part always shown */
-.is-root-container .m-reveal :is(.m-lead, .wp-block-buttons) {
-  margin-top: 0;
-  max-height: none;
-  opacity: 1;
-}
 
 /* Clickable boxes: no layer above the texts */
 .is-root-container .m-stretch a::before {
