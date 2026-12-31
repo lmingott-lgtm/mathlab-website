@@ -2895,7 +2895,31 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 }
 
 /* The counter knows only the search: hidden when a filter is on */
-body:has(.m-pubfilter label ~ label :checked) .dt-info {
+.entry-content {
+  counter-reset: pub;
+}
+
+.m-pubs--list > tbody > tr:not(:has(.dt-empty)) {
+  counter-increment: pub;
+}
+
+.m-pubfilter {
+  order: -2;
+}
+
+.m-pubcount {
+  color: var(--tx-strong);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+  order: -1;
+}
+
+.m-pubcount::after {
+  content: counter(pub)
+    " publications shown";
+}
+
+.dt-container .dt-info {
   display: none;
 }
 
