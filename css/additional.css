@@ -1,6 +1,6 @@
 /* ==========================================================================================================
    MATHLAB: ADDITIONAL CSS
-   Version 1.0.0 (2026-12-22)
+   Version 1.0.0 (2026-12-31)
    Paste the whole file into Appearance › Customize › Additional CSS, with the GeneratePress theme active.
    This file holds the WHOLE design of the site: there is no child theme, no custom plugin and no JavaScript.
    The master copy lives on GitHub: change it there, then paste it here again, and raise "Version" above.
@@ -111,6 +111,7 @@
   --c-orange: #f59c00;
   --c-orange-t: color-mix(in srgb, var(--c-orange) 10%, transparent);
   --c-orange-s: color-mix(in srgb, var(--c-orange) 30%, transparent);
+  --c-orange-d: #9a5800; /* readable orange text on light backgrounds */
   --c-navy: #04223e;
 
   /* --- Neutrals --- */
@@ -189,9 +190,10 @@
   --tx-link-hover: var(--c-navy);
   --line: var(--c-blue-s);       /* feature borders */
   --line-light: var(--c-blue-t); /* separators, light borders */
-  --btn: var(--c-orange);        /* button outline / text / fill */
-  --btn-on: var(--c-navy);       /* button text when filled */
-  --btn-text: var(--c-navy);     /* button text */
+  --btn: var(--c-orange-d);      /* button text, background on hover */
+  --btn-bg: color-mix(in srgb, var(--c-orange) 15%, var(--c-light)); /* button background */
+  --btn-fill: var(--c-orange);
+  --btn-on: var(--c-navy);       /* button text on hover */ 
   --focus: var(--c-blue);        /* keyboard focus */
   --gap: var(--space-m);         /* default vertical rhythm */
 }
@@ -206,8 +208,8 @@
   --focus: var(--c-orange);
 }
 
-/* Inverse scheme: light text, white eyebrows and light outline buttons (dark text when filled) on
-   dark backgrounds: in-depth panels, dark home bands, Cover blocks with a dark overlay */
+/* Inverse scheme: light text, white eyebrows and translucent buttons (light on hover) on dark
+   backgrounds: in-depth panels, dark home bands, Cover blocks with a dark overlay */
 .m-indepth,
 .m-band--dark,
 .wp-block-cover:not(.is-light) {
@@ -221,8 +223,9 @@
   --line: var(--c-white-30);
   --line-light: var(--c-white-10);
   --btn: var(--c-light);
+  --btn-bg: color-mix(in srgb, var(--c-white) 15%, transparent);
+  --btn-fill: var(--c-light);
   --btn-on: var(--c-navy);
-  --btn-text: var(--c-light);
 }
 
 /* Tinted home band: separators slightly stronger on the blue tint */
@@ -239,8 +242,8 @@
 /* Sidebar search sits directly on the navy page background */
 .wp-block-search {
   --btn: var(--c-light);
+  --btn-bg: color-mix(in srgb, var(--c-white) 15%, transparent);
   --btn-on: var(--c-navy);
-  --btn-text: var(--c-light);
 }
 
 /* ==============================================================================================
@@ -714,18 +717,17 @@ html body :where(.wp-block-group:not(.is-layout-flex, .is-layout-grid), .wp-bloc
 /* Button */
 body .wp-block-button__link:not(.has-background),
 body .wp-block-search__button {
-  background: linear-gradient(var(--btn), var(--btn)) left / 0% 100% no-repeat;
-  border: var(--thick-s) solid var(--btn);
+  background: var(--btn-bg);
+  border: var(--thick-s) solid transparent;
   border-radius: var(--radius-s);
-  color: var(--btn-text);
+  color: var(--btn);
   font-size: var(--fs-s);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-body);
   line-height: var(--lh-mid);
-  padding: var(--space-xs) var(--space-s);
-  text-transform: uppercase;
+  padding: 6px 14px;
   transition:
-    background-size var(--trans-time),
+    background-color var(--trans-time),
     color var(--trans-time),
     transform var(--trans-time);
 }
@@ -733,11 +735,14 @@ body .wp-block-search__button {
 /* Button – hover / focus: filled, lifted */
 body .wp-block-button__link:not(.has-background):is(:hover, :focus, :active),
 body .wp-block-search__button:is(:hover, :focus) {
-  /* neutralizes GeneratePress' gray hover */
-  background-color: transparent;
-  background-size: 100% 100%;
+  background-color: var(--btn-fill);
   color: var(--btn-on);
   transform: var(--lift);
+}
+
+/* Arrow button of the books: smaller */
+body .m-header--inline-mobile .wp-block-button__link:not(.has-background) {
+  padding: 2px 8px;
 }
 
 /* Software buttons (single software page): fixed width + leading icon */
@@ -1741,6 +1746,8 @@ body .wp-block-cover.m-cover > .wp-block-cover__background.has-background-dim {
 
 /* Fields / Methods tiles: Group .m-reveal inside a Cover block */
 .m-reveal {
+  --btn-bg: color-mix(in srgb, var(--c-navy) 60%, transparent); /* readable on pictures */
+
   align-items: center;
   padding: var(--space-xl);
   text-align: center;
@@ -2150,7 +2157,7 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   width: 16px;
 }
 
-/* Last point: orange, with a halo */
+/* Last point: orange dot with a halo */
 .m-linechart__plot li:last-child b {
   color: var(--tx-strong);
   font-size: var(--fs-l);
@@ -2504,29 +2511,31 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
   flex-direction: column;
   gap: var(--space-m);
   grid-area: 1 / 2 / 5 / 3;
-  margin-top: calc(2.2rem + var(--space-m));
+  margin-top: calc(1.75rem + var(--space-m));
 }
 
 /* Arrow (Read more block): the only link of the card, it fills on hover like the buttons */
 .m-projects .wp-block-read-more {
   align-items: center;
-  background: linear-gradient(var(--btn), var(--btn)) left / 0% 100% no-repeat;
-  border: var(--thick-s) solid var(--btn);
+  background: var(--btn-bg);
+  border: var(--thick-s) solid transparent;
   border-radius: var(--radius-s);
-  color: var(--btn-text);
+  color: var(--btn);
   display: flex;
   font-size: var(--fs-s);
-  height: 2.2rem;
+  height: 1.75rem;
   justify-content: center;
   position: absolute;
   right: var(--pad-box);
   top: var(--pad-box);
-  transition: background-size var(--trans-time), color var(--trans-time);
-  width: 2.6rem;
+  transition:
+    background-color var(--trans-time),
+    color var(--trans-time);
+  width: 2rem;
 }
 
 .m-projects .wp-block-read-more:is(:hover, :focus-visible) {
-  background-size: 100% 100%;
+  background-color: var(--btn-fill);
   color: var(--btn-on);
 }
 
@@ -2661,27 +2670,30 @@ e='white' stroke-width='2'%3E%3Cpath d='m13 16 5 5 5-5'/%3E%3C/svg%3E") center /
 
 .m-pubs .column-4 a::after {
   align-items: center;
-  background: linear-gradient(var(--btn), var(--btn)) left / 0% 100% no-repeat;
-  border: var(--thick-s) solid var(--btn);
+  background: var(--btn-bg);
+  border: var(--thick-s) solid transparent;
   border-radius: var(--radius-s);
-  color: var(--btn-text);
+  box-sizing: border-box;
+  color: var(--btn);
   content: "↗";
   content: "↗" / "";
   cursor: pointer;
   display: flex;
   font-size: var(--fs-s);
-  height: 2.2rem;
+  height: 1.75rem;
   justify-content: center;
   pointer-events: auto;
   position: absolute;
   right: var(--pad-box);
-  top: calc(var(--pad-box) - 5px);
-  transition: background-size var(--trans-time), color var(--trans-time);
-  width: 2.6rem;
+  top: calc(var(--pad-box) - 1px);
+  transition:
+    background-color var(--trans-time),
+    color var(--trans-time);
+  width: 2rem;
 }
 
 .m-pubs .column-4 a:is(:hover, :focus-visible)::after {
-  background-size: 100% 100%;
+  background-color: var(--btn-fill);
   color: var(--btn-on);
 }
 
@@ -3144,8 +3156,11 @@ body[data-resizable-iframe-connected] * {
   font-size: var(--fs-s);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-mid);
-  padding: var(--space-xs) var(--space-s);
-  text-transform: uppercase;
+  padding: 6px 14px;
+}
+
+.is-root-container .m-header--inline-mobile .wp-block-button__link:not(.has-background) {
+  padding: 2px 8px;
 }
 
 .is-root-container .m-cover [class*="inner-container"] {
